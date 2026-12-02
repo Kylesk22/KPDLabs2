@@ -61,12 +61,13 @@ export const Home = (props) => {
             ]
         },
         {
-            img: Cerec, name: "CEREC", show: cerecShow, toggle: () => setCerecShow(!cerecShow),
+            img: Cerec, name: "DS Core (CEREC / Sirona)", cardLabel: "DS Core", logoAlt: "CEREC", show: cerecShow, toggle: () => setCerecShow(!cerecShow),
             steps: [
-                "Login to your Sirona Connect Doctor's Portal and navigate to \"Add\".",
-                "Under \"My Account\" click \"My Favorite Laboratories\" then \"Search Labs\".",
-                "Enter KPD Labs in the Company Name field, or search by zip code: 33844.",
-                "Find KPD Labs and click the plus sign in the \"Add\" column.",
+                "DS Core replaced the Sirona Connect Case Center for sending CEREC scans to labs.",
+                <>Sign in or create an account at <a href="https://www.dscore.com/" style={{ color: "#ffaa17", textDecoration: "underline" }}>DS Core</a>. You can place lab orders without a paid subscription.</>,
+                <>Connect your compatible CEREC or Connect software to your DS Core account. See <a href="https://www.dentsplysirona.com/en-us/discover/discover-by-topic/by-category/digital-dentistry/connect-case-center-to-ds-core.html" style={{ color: "#ffaa17", textDecoration: "underline" }}>Dentsply Sirona’s setup guide</a>.</>,
+                "In your DS Core practice profile, search for KPD Labs. If you find us, add us as a preferred lab, then select us when placing your order and attach the scans and case instructions in DS Core.",
+                <>If you can’t find KPD Labs or need help sending your first case, call <a href="tel:8634382109" style={{ color: "#ffaa17", textDecoration: "underline" }}>863-438-2109</a> for secure sending instructions.</>,
             ]
         },
         {
@@ -283,10 +284,10 @@ export const Home = (props) => {
                     <div style={{ marginBottom: "60px" }}>
                         <span style={{ fontSize: "10px", letterSpacing: "4px", textTransform: "uppercase", color: "#ffaa17", fontFamily: "'Arial', sans-serif", fontWeight: "600" }}>CONNECT</span>
                         <h2 style={{ color: "white", fontSize: "clamp(28px, 4vw, 44px)", fontWeight: "400", letterSpacing: "-0.5px", marginTop: "12px", marginBottom: "16px" }}>
-                            Already Have an Intraoral Scanner?<br />Connect to KPD in Minutes.
+                            Already Have an Intraoral Scanner?<br />Get Set Up With KPD.
                         </h2>
                         <p style={{ color: "rgba(255,255,255,0.5)", fontFamily: "'Arial', sans-serif", fontSize: "15px", maxWidth: "560px", lineHeight: "1.7", margin: "0" }}>
-                            We're integrated with all major digital scanning platforms. Select your scanner below for step-by-step setup instructions and start sending cases digitally today.
+                            Select your scanner below for setup instructions or to get help connecting with KPD Labs.
                         </p>
                     </div>
 
@@ -310,7 +311,7 @@ export const Home = (props) => {
                                 >
                                     <img
                                         src={scanner.img}
-                                        alt={scanner.name}
+                                        alt={scanner.logoAlt || scanner.name}
                                         style={{
                                             maxHeight: "70px",
                                             maxWidth: "160px",
@@ -321,6 +322,11 @@ export const Home = (props) => {
                                             transition: "opacity 0.2s ease"
                                         }}
                                     />
+                                    {scanner.cardLabel && (
+                                        <span style={{ color: "white", fontSize: "15px", fontWeight: "600", marginTop: "12px" }}>
+                                            {scanner.cardLabel}
+                                        </span>
+                                    )}
                                     <i
                                         className={scanner.show ? "fa-solid fa-angle-up" : "fa-solid fa-angle-down"}
                                         style={{ color: "#ffaa17", fontSize: "14px", marginTop: "20px" }}

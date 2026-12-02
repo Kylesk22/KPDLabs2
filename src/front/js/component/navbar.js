@@ -134,7 +134,7 @@ export const Navbar = (props) => {
 						</nav>
 					</div>
 					<div className="outer-box">
-						<a href="tel:8634382102" className="content-btn">
+						<a href="tel:8634382109" className="content-btn">
 							<i className="fa-solid fa-phone"></i>
 							<span>Call Anytime</span>
 							<h6 className="title">863-438-2109</h6>

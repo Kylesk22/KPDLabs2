@@ -1,23 +1,22 @@
 import React, { useContext, useState, useEffect } from "react";
 import { Context } from "../store/appContext";
 import { Helmet } from "react-helmet";
-import Sparkle from 'react-sparkle';
 import "../../styles/home.css";
 import "../../styles/slick-theme.css";
 import "../../styles/slick.css";
 import "../../styles/style.css";
 import "../../styles/animate.css";
-import { Fade } from "react-awesome-reveal";
 import { Navigate } from "react-router-dom";
 import CustomVideoPlayer from "../component/CustomVideoPlayer";
-import ThreeScene2 from "../component/Scene2";
+// Use one loader for this SVG; the shared image and font rules both match .svg.
+import KpdDentureHeroImage from "!!file-loader?name=[name].[ext]!../../img/kpd-premier-denture-hero-owned.svg";
+import "../../styles/kpd-denture-hero.css";
 
 import Zirc from "../../img/Crown.png";
 import ZircV from "../../img/Veneer.png";
 import PartialImg from "../../img/flexible-pmma-partial-front.png";
 import { PARTIAL_NAME, PARTIAL_MATERIAL } from '../component/partialCatalog';
 import Denture from "../../img/Denture.png";
-import Intro from "../../img/footer-flip.jpg";
 
 import Layer11 from "../../img/layer1-1.jpg";
 import Itero from "../../img/itero-logo-2-300x103.png";
@@ -107,57 +106,100 @@ export const Home = (props) => {
         <div className="page-wrapper">
 
             {/* ── HERO ── */}
-            <section className="banner-section">
-                <div className="banner-slider slick-initialized slick-slider">
-                    <div className="banner-slide">
-                        <img src={Intro} style={{ position: "absolute" }} alt="KPD Labs dental laboratory" />
-                        <div className="outer-box" style={{ zIndex: "2" }}>
-                            <div className="auto-container" style={{ zIndex: "2" }}>
-                                <div className="content-box" style={{ zIndex: "2" }}>
-                                    <Fade cascade>
-                                        <ul>
-                                            <li>
-                                                <span className="sub-title" style={{
-                                                    border: "1px solid #ffaa17",
-                                                    backgroundColor: "transparent",
-                                                    color: "#ffaa17",
-                                                    padding: "4px 12px",
-                                                    letterSpacing: "3px",
-                                                    fontSize: "11px",
-                                                    fontWeight: "600"
-                                                }}>KPD DENTAL LABORATORY</span>
-                                            </li>
-                                            <li>
-                                                <h1 data-animation-in="fadeInLeft" data-delay-in="0.2">
-                                                    Wizards of <br />Dental Technology
-                                                    <Sparkle minSize={6} maxSize={12} count={40} fadeOutSpeed={12} color={'#ffaa17'} flickerSpeed={'slowest'} />
-                                                </h1>
-                                            </li>
-                                            <li>
-                                                <p style={{ color: "rgba(255,255,255,0.7)", fontFamily: "'Arial', sans-serif", fontSize: "15px", maxWidth: "420px", lineHeight: "1.7", marginBottom: "32px" }}>
-                                                    Digital precision. Handcrafted quality. Every case, every time.
-                                                </p>
-                                            </li>
-                                            <li>
-                                                <div className="btn-box" style={{ display: "flex", gap: "20px", alignItems: "center", flexWrap: "wrap" }}>
-                                                    <a href="/signup" className="theme-btn">Send Us A Case</a>
-                                                    <a href="/pricing" style={{ color: "rgba(255,255,255,0.6)", fontFamily: "'Arial', sans-serif", fontSize: "13px", letterSpacing: "1px", textDecoration: "none" }}>
-                                                        Request Pricing →
-                                                    </a>
-                                                </div>
-                                            </li>
-                                        </ul>
-                                    </Fade>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="d-none d-md-flex outer-box col-lg-8 float-end"
-                            style={{ width: "50%", height: "auto", position: "absolute", zIndex: "1", left: "auto", right: "0" }}>
-                            <ThreeScene2 />
-                        </div>
-                    </div>
-                </div>
-            </section>
+            <section className="kpd-denture-hero" aria-labelledby="kpd-denture-hero-title">
+<svg className="kpd-denture-scene" viewBox="0 0 1440 760" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<linearGradient id="kpd-denture-wall" x1="0" x2="1" y1="0" y2="1">
+<stop stopColor="#242827"/>
+<stop offset=".54" stopColor="#242827"/>
+<stop offset="1" stopColor="#0b1010"/>
+</linearGradient>
+<linearGradient id="kpd-denture-slate" x1="0" x2=".85" y1="0" y2="1">
+<stop stopColor="#434642"/>
+<stop offset=".54" stopColor="#222625"/>
+<stop offset="1" stopColor="#101313"/>
+</linearGradient>
+<linearGradient id="kpd-denture-beam" x1="1" y1="0" x2=".11" y2="1">
+<stop stopColor="#ffc889" stopOpacity=".31"/>
+<stop offset=".6" stopColor="#ffd9ac" stopOpacity=".15"/>
+<stop offset="1" stopColor="#eab681" stopOpacity="0"/>
+</linearGradient>
+<radialGradient id="kpd-denture-pool">
+<stop stopColor="#bba586" stopOpacity=".53"/>
+<stop offset=".62" stopColor="#8f795f" stopOpacity=".21"/>
+<stop offset="1" stopColor="#8f795f" stopOpacity="0"/>
+</radialGradient>
+<filter id="kpd-denture-soft">
+<feGaussianBlur stdDeviation="30"/>
+</filter>
+<filter id="kpd-denture-grain" x="0" y="0" width="100%" height="100%">
+<feTurbulence baseFrequency=".54" numOctaves="3" seed="11" stitchTiles="stitch"/>
+</filter>
+<clipPath id="kpd-denture-surface">
+<path d="M0 534 1440 430 1440 760 0 760z"/>
+</clipPath>
+</defs>
+<rect width="1440" height="760" fill="url(#kpd-denture-wall)"/>
+
+<path d="M0 534 1440 430 1440 760 0 760z" fill="url(#kpd-denture-slate)"/>
+<path d="M0 534 1440 430" stroke="#777566" strokeOpacity=".27"/>
+<g clip-path="url(#kpd-denture-surface)">
+<ellipse cx="1060" cy="572" rx="355" ry="110" fill="url(#kpd-denture-pool)"/>
+<path d="M569 731 1398 594m-675 133 714-110M840 632l509-73" fill="none" stroke="#ddc9aa" opacity=".10"/>
+<rect y="425" width="1440" height="335" filter="url(#kpd-denture-grain)" opacity=".10" style={{ mixBlendMode: "soft-light" }}/>
+</g>
+<g id="kpd-denture-beam-fade">
+<path d="M1355 -38 1473 -25 1154 594 833 577z" fill="url(#kpd-denture-beam)" filter="url(#kpd-denture-soft)"/>
+<path d="M1431 -25 1464 -23 1111 531 907 530z" fill="url(#kpd-denture-beam)" opacity=".35" filter="url(#kpd-denture-soft)"/>
+</g>
+</svg>
+<div className="kpd-denture-vignette">
+</div>
+<figure className="kpd-denture-product">
+<img className="kpd-denture-photo-stage" src={KpdDentureHeroImage} alt="KPD upper denture resting on a dark work surface" />
+<figcaption className="kpd-denture-caption">KPD Premier Denture &nbsp;/&nbsp; Upper denture</figcaption>
+</figure>
+<div className="kpd-denture-wrap">
+<div className="kpd-denture-copy">
+<p className="kpd-denture-kicker">KPD Premier Denture</p>
+<h1 id="kpd-denture-hero-title">Milled for the case.<br />
+<em>Finished by hand.</em>
+</h1>
+<p className="kpd-denture-desc">A CNC-milled PMMA base with gingiva characterized by hand in our Central Florida lab.</p>
+<div className="kpd-denture-cta-row">
+<a className="kpd-denture-cta" href="/contactus">Talk through a denture case <span aria-hidden="true">&#8599;</span>
+</a>
+<button type="button" className="kpd-denture-case-link" aria-haspopup="dialog" aria-controls="kpd-denture-case-dialog" onClick={(event) => event.currentTarget.nextElementSibling.showModal()}>See what to send for a denture case <span aria-hidden="true">&#8595;</span>
+</button>
+<dialog id="kpd-denture-case-dialog" className="kpd-denture-case-dialog" aria-labelledby="kpd-denture-case-title">
+<form method="dialog" className="kpd-denture-case-close-form">
+<button className="kpd-denture-case-close" type="submit" aria-label="Close denture case checklist">�</button>
+</form>
+<p className="kpd-denture-kicker">KPD Premier Denture</p>
+<h2 id="kpd-denture-case-title">What to send for a denture case</h2>
+<p className="kpd-denture-case-intro">Start with these three items.</p>
+<dl className="kpd-denture-case-grid">
+<div>
+<dt>Full-arch physical impressions</dt>
+<dd>Required. Custom trays are strongly recommended.</dd>
+</div>
+<div>
+<dt>Bite registration</dt>
+<dd>Include it with the impressions.</dd>
+</div>
+<div>
+<dt>Shade selection</dt>
+<dd>Include any tooth mold preference.</dd>
+</div>
+</dl>
+<p className="kpd-denture-case-note">For a duplicate or reline, include the existing denture. If you&#8217;re planning a complex case or aren&#8217;t sure what to send, talk it through with our lab first.</p>
+<a className="kpd-denture-case-contact" href="/contactus">Talk through a denture case <span aria-hidden="true">&#8599;</span>
+</a>
+</dialog>
+</div>
+</div>
+</div>
+</section>
 
             {/* ── THREE PILLARS ── */}
             <section style={{ backgroundColor: "#222429", borderTop: "3px solid #ffaa17" }}>

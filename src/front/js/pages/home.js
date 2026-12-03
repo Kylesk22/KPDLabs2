@@ -11,6 +11,7 @@ import CustomVideoPlayer from "../component/CustomVideoPlayer";
 // Use one loader for this SVG; the shared image and font rules both match .svg.
 import KpdDentureHeroImage from "!!file-loader?name=[name].[ext]!../../img/kpd-premier-denture-hero-owned.svg";
 import "../../styles/kpd-denture-hero.css";
+import "../../styles/kpd-home-charcoal.css";
 
 import Zirc from "../../img/Crown.png";
 import ZircV from "../../img/Veneer.png";
@@ -202,7 +203,7 @@ export const Home = (props) => {
 </section>
 
             {/* ── THREE PILLARS ── */}
-            <section style={{ backgroundColor: "#222429", borderTop: "3px solid #ffaa17" }}>
+            <section className="kpd-home-benefits">
                 <div className="auto-container">
                     <div className="row g-0">
                         {[
@@ -280,8 +281,7 @@ export const Home = (props) => {
                     </div>
 
                     {/* ── REMOVABLE PROGRAM CALLOUT ── */}
-                    <div style={{
-                        backgroundColor: "#222429",
+                    <div className="kpd-home-removable-card" style={{
                         borderTop: "3px solid #ffaa17",
                         borderRadius: "8px",
                         padding: "36px 48px",
@@ -320,7 +320,7 @@ export const Home = (props) => {
             </section>
 
             {/* ── CONNECT YOUR SCANNER ── */}
-            <section style={{ backgroundColor: "#222429", borderTop: "3px solid #ffaa17", padding: "80px 60px" }}>
+            <section className="kpd-home-scanners" style={{ borderTop: "3px solid #ffaa17", padding: "80px 60px" }}>
                 <div className="auto-container">
                     {/* Header */}
                     <div style={{ marginBottom: "60px" }}>
@@ -336,7 +336,7 @@ export const Home = (props) => {
                     {/* Logo grid — fully inline, no template classes */}
                     <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(4, 1fr)", gap: "2px", backgroundColor: "rgba(255,170,23,0.1)" }}>
                         {scanners.map((scanner, i) => (
-                            <div key={i} style={{ backgroundColor: "#222429" }}>
+                            <div key={i} className="kpd-home-scanner-tile">
                                 {/* Logo button */}
                                 <div
                                     onClick={scanner.toggle}
@@ -446,7 +446,7 @@ export const Home = (props) => {
                             </div>
                         </div>
 
-                        <div className="image-column col-lg-6" style={{ backgroundImage: `url(${Layer11})`, paddingRight: "20px" }}>
+                        <div className="image-column col-lg-6 kpd-home-lab-panel" style={{ backgroundImage: `url(${Layer11})`, paddingRight: "20px" }}>
                             <div className="inner-column" style={{ paddingTop: "20px" }}>
                                 <div className="image-box text-center">
                                     <span style={{ color: "#ffaa17", fontSize: "10px", letterSpacing: "3px", textTransform: "uppercase", fontFamily: "'Arial', sans-serif", fontWeight: "700" }}>Latest from KPD</span>
@@ -454,7 +454,7 @@ export const Home = (props) => {
                                     <h4 style={{ color: "rgba(255,255,255,0.8)", fontWeight: "400", lineHeight: "1.5", marginTop: "16px" }}>
                                         The Aesthetic and Functional Benefits of Super High Translucent Zirconia Finished with MiYO Liquid Ceramics for Anterior and Posterior Restorations
                                     </h4>
-                                    <span style={{ color: "rgba(255,255,255,0.4)", fontFamily: "'Arial', sans-serif", fontSize: "12px", letterSpacing: "1px" }}>
+                                    <span style={{ color: "#b9b9b2", fontFamily: "'Arial', sans-serif", fontSize: "12px", letterSpacing: "1px" }}>
                                         June 26, 2024
                                     </span>
                                     <div style={{ paddingTop: "28px" }} className="btn-box">
@@ -468,7 +468,7 @@ export const Home = (props) => {
             </section>
 
             {/* ── BOTTOM CTA ── */}
-            <section style={{ backgroundColor: "#222429", borderTop: "3px solid #ffaa17", padding: "80px 60px" }}>
+            <section className="kpd-home-bottom-cta" style={{ borderTop: "3px solid #ffaa17", padding: "80px 60px" }}>
                 <div className="auto-container">
                     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "32px" }}>
                         <div style={{ flex: "1", minWidth: "280px" }}>

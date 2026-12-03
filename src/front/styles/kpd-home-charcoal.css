@@ -1,0 +1,98 @@
+/* Guest homepage only. Keep white navigation, product and FAQ surfaces unchanged. */
+:root:has(.kpd-denture-hero) {
+    --kpd-home-chrome: #191b1b;
+    --kpd-home-band: #212424;
+    --kpd-home-raised: #262a28;
+    --kpd-home-inset: #1b1e1e;
+    --kpd-home-textured: #222725;
+}
+
+:root:has(.kpd-denture-hero) .main-header.header-style-one {
+    background-color: var(--kpd-home-chrome);
+}
+
+/* The guest mobile menu masthead has an inline black background. */
+:root:has(.kpd-denture-hero) .main-header .mobile-menu .upper-box {
+    background-color: var(--kpd-home-chrome) !important;
+}
+
+.kpd-home-benefits,
+.kpd-home-scanners {
+    background-color: var(--kpd-home-band);
+}
+
+.kpd-home-removable-card {
+    background-color: var(--kpd-home-raised);
+}
+
+.kpd-home-scanner-tile {
+    background-color: var(--kpd-home-inset);
+}
+
+.kpd-home-bottom-cta {
+    background-color: var(--kpd-home-chrome);
+}
+
+.kpd-home-lab-panel,
+:root:has(.kpd-denture-hero) .main-footer {
+    background-color: var(--kpd-home-textured);
+    background-blend-mode: soft-light;
+}
+
+:root:has(.kpd-denture-hero) .main-footer .footer-bottom::before,
+:root:has(.kpd-denture-hero) .main-footer .footer-bottom .inner-container {
+    background-color: var(--kpd-home-inset);
+}
+
+/* Hero-to-header seam: keep the transparent logo on the backdrop it belongs to. */
+:root:has(.kpd-denture-hero) .main-header.header-style-one {
+    position: relative;
+    background: linear-gradient(90deg, #111213 0%, #141616 10%, #171919 28%, #1d2020 65%, #222526 100%);
+}
+
+/* The content row needs less side spacing before it switches to the mobile menu. */
+@media (min-width: 1201px) and (max-width: 1399.98px) {
+    :root:has(.kpd-denture-hero) .header-style-one .header-lower {
+        padding-left: 20px;
+    }
+    :root:has(.kpd-denture-hero) .header-style-one .header-lower .main-menu .navigation > li:not(:last-child) {
+        margin-right: 15px;
+    }
+    :root:has(.kpd-denture-hero) .header-style-one .header-lower .mobile-nav-toggler {
+        transform: translateX(-12px);
+    }
+}
+
+/* Mobile: the menu trigger is still in the original navbar row. */
+@media (max-width: 1200px) {
+    :root:has(.kpd-denture-hero) .header-style-one .header-top {
+        border-bottom-color: rgba(223, 180, 122, .17);
+    }
+}
+
+/* Measured from the rendered hero bottom. Fade into the benefits band instead of a divider. */
+.kpd-home-benefits {
+    background-image:
+        linear-gradient(to bottom, transparent, var(--kpd-home-band) 122px),
+        linear-gradient(90deg, #121314 1.5%, #151817 25%, #191d1c 50%, #151917 75%, #121416 98.5%);
+}
+.kpd-home-benefits .service-block .inner-box:not(:hover) {
+    background-color: transparent;
+}
+.kpd-home-benefits .service-block .inner-box:not(:hover) .text {
+    color: #a7aaa8;
+}
+@media (max-width: 800px) {
+    :root:has(.kpd-denture-hero) .main-header.header-style-one {
+        background: linear-gradient(90deg, #121414 0%, #171919 45%, #1c1e1e 100%);
+    }
+    .kpd-home-benefits {
+        background-image:
+            linear-gradient(to bottom, transparent, var(--kpd-home-band) 108px),
+            linear-gradient(90deg, #1d2221 1.5%, #1c201f 25%, #191d1b 50%, #16191a 75%, #121415 98.5%);
+    }
+}
+
+@media (min-width: 992px) and (max-width: 1200px) {
+    :root:has(.kpd-denture-hero) .header-style-one .logo-box { bottom: 12px; }
+}

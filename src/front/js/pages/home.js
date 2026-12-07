@@ -197,7 +197,7 @@ export const Home = (props) => {
 <dd>For a custom tissue shade, include clear photos of the patient's gums. We use them as a reference to hand-paint the denture base to reflect the natural tones of the surrounding tissue.</dd>
 </div>
 </dl>
-<p className="kpd-denture-case-note">For a duplicate or reline, include the existing denture. If you&#8217;re planning a complex case or aren&#8217;t sure what to send, talk it through with our lab first.</p>
+<p className="kpd-denture-case-note">For a duplicate, include the existing denture. If you&#8217;re planning a complex case or aren&#8217;t sure what to send, talk it through with our lab first.</p>
 <a className="kpd-denture-case-contact" href="/contactus">Talk through a denture case <span aria-hidden="true">&#8599;</span>
 </a>
 </dialog>

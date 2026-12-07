@@ -178,19 +178,23 @@ export const Home = (props) => {
 </form>
 <p className="kpd-denture-kicker">KPD Premier Denture</p>
 <h2 id="kpd-denture-case-title">What to send for a denture case</h2>
-<p className="kpd-denture-case-intro">Start with these three items.</p>
+<p className="kpd-denture-case-intro">Start with the essentials below.</p>
 <dl className="kpd-denture-case-grid">
 <div>
-<dt>Full-arch physical impressions</dt>
-<dd>Required. Custom trays are strongly recommended.</dd>
+<dt>Digital scans or impressions</dt>
+<dd>We prefer full-arch digital scans, but also accept physical impressions.</dd>
 </div>
 <div>
 <dt>Bite registration</dt>
-<dd>Include it with the impressions.</dd>
+<dd>Include a bite registration with the case.</dd>
 </div>
 <div>
 <dt>Shade selection</dt>
 <dd>Include any tooth mold preference.</dd>
+</div>
+<div>
+<dt>Gum tissue photos (optional)</dt>
+<dd>For a custom tissue shade, include clear photos of the patient's gums. We use them as a reference to hand-paint the denture base to reflect the natural tones of the surrounding tissue.</dd>
 </div>
 </dl>
 <p className="kpd-denture-case-note">For a duplicate or reline, include the existing denture. If you&#8217;re planning a complex case or aren&#8217;t sure what to send, talk it through with our lab first.</p>

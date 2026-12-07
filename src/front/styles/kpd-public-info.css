@@ -90,3 +90,15 @@
 .kpd-info-bench-denture img { width:100%; aspect-ratio:1.55; object-fit:contain; display:block; }
 .kpd-info-bench-denture strong { display:block; color:var(--info-ink); font:400 clamp(1rem,2vw,1.45rem)/1.15 Georgia,serif; }
 .kpd-info-bench-denture small { display:block; color:var(--info-accent); margin-top:4px; }
+
+/* Pricing uses the shared public page and form styles. */
+.kpd-price-intro { margin-top:16px !important; max-width:49ch; }
+.kpd-price-form select {
+    display:block; width:100%; min-height:43px; margin-top:5px; padding:8px 10px;
+    border:1px solid #786650; border-radius:4px; background:#191d1b; color:var(--info-ink); font:inherit; color-scheme:dark;
+}
+.kpd-price-form select:focus-visible { outline:2px solid var(--info-accent); outline-offset:4px; }
+.kpd-price-full { grid-column:1/-1; }
+.kpd-price-form [role="alert"] { color:#ffcfb5; }
+.kpd-price-form button:disabled { opacity:.62; cursor:wait; }
+.kpd-price-grid .kpd-info-card { min-height:155px; }

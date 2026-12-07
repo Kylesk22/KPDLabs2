@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import FootBKG from "../../img/footer-bg.jpg";
 import Logo from "../../img/kpd_logo_final.png";
 import "../../styles/home.css";
@@ -9,6 +10,7 @@ import "../../styles/animate.css";
 import "../../styles/adminSingle.css";
 
 export const Footer = () => {
+    const { pathname } = useLocation();
     const currentYear = new Date().getFullYear();
     const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
 
@@ -17,6 +19,48 @@ export const Footer = () => {
         window.addEventListener("resize", handleResize);
         return () => window.removeEventListener("resize", handleResize);
     }, []);
+
+    if (pathname === "/" && !sessionStorage.getItem("id")) {
+        return <footer className="kpd-story-footer no-print">
+            <div className="kpd-story-shell">
+                <div className="kpd-story-footer-grid">
+                    <div className="kpd-story-footer-brand">
+                        <a href="/" aria-label="KPD Labs home"><img src={Logo} alt="" width="1008" height="638" /></a>
+                        <p>Kronemeyer Precision<br />Dental Laboratories, LLC</p>
+                    </div>
+                    <nav aria-label="Footer products">
+                        <h2>Restorations</h2>
+                        <a href="/crownandbridge">Crown &amp; Bridge</a>
+                        <a href="/veneer">Veneer</a>
+                        <a href="/partial">Premier Partial</a>
+                        <a href="/denture">Premier Denture</a>
+                        <a href="/removable-program">Removable Program</a>
+                    </nav>
+                    <nav aria-label="Footer practice links">
+                        <h2>For practices</h2>
+                        <a href="/aboutus">About KPD</a>
+                        <a href="/resources">Resources</a>
+                        <a href="/pricing">Pricing</a>
+                        <a href="/contactus">Contact us</a>
+                    </nav>
+                    <div className="kpd-story-footer-contact">
+                        <h2>Haines City, Florida</h2>
+                        <address>3393 US Hwy 17-92 West<br />Haines City, FL 33844</address>
+                        <a href="tel:8634382109">863-438-2109</a>
+                        <a href="mailto:kpdlabs@kpdlabs.com">kpdlabs@kpdlabs.com</a>
+                    </div>
+                </div>
+                <div className="kpd-story-footer-bottom">
+                    <span>&copy; {currentYear} KPD Labs. All rights reserved.</span>
+                    <div className="kpd-story-footer-social">
+                        <a href="https://www.instagram.com/kpd_labs?igsh=MzRlODBiNWFlZA==">Instagram</a>
+                        <a href="https://www.facebook.com/profile.php?id=61559674932411&mibextid=LQQJ4d">Facebook</a>
+                    </div>
+                </div>
+            </div>
+        </footer>;
+    }
+
 
     return (
         <footer className="main-footer no-print" style={{ backgroundImage: `url(${FootBKG})` }}>

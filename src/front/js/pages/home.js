@@ -1,5 +1,4 @@
-import React, { useContext, useState, useEffect } from "react";
-import { Context } from "../store/appContext";
+import React, { useState } from "react";
 import { Helmet } from "react-helmet";
 import "../../styles/home.css";
 import "../../styles/slick-theme.css";
@@ -12,14 +11,13 @@ import CustomVideoPlayer from "../component/CustomVideoPlayer";
 import KpdDentureHeroImage from "!!file-loader?name=[name].[ext]!../../img/kpd-premier-denture-hero-owned.svg";
 import "../../styles/kpd-denture-hero.css";
 import "../../styles/kpd-home-charcoal.css";
+import "../../styles/kpd-home-story.css";
 
 import Zirc from "../../img/Crown.png";
 import ZircV from "../../img/Veneer.png";
 import PartialImg from "../../img/flexible-pmma-partial-front.png";
 import { PARTIAL_NAME, PARTIAL_MATERIAL } from '../component/partialCatalog';
-import Denture from "../../img/Denture.png";
 
-import Layer11 from "../../img/layer1-1.jpg";
 import Itero from "../../img/itero-logo-2-300x103.png";
 import Cerec from "../../img/CEREC-Logo-removebg-preview-300x94.png";
 import Shape from "../../img/3shape-logo-vector-removebg-preview-300x167.png";
@@ -27,18 +25,6 @@ import Medit from "../../img/medit-logo-300.png";
 
 
 export const Home = (props) => {
-    const { store, actions } = useContext(Context);
-    const [faq1, setFaq1] = useState(false);
-    const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
-
-    useEffect(() => {
-        const handleResize = () => setIsMobile(window.innerWidth < 768);
-        window.addEventListener("resize", handleResize);
-        return () => window.removeEventListener("resize", handleResize);
-    }, []);
-    const [faq2, setFaq2] = useState(false);
-    const [faq3, setFaq3] = useState(false);
-    const [faq4, setFaq4] = useState(false);
     const [iteroShow, setIteroShow] = useState(false);
     const [cerecShow, setCerecShow] = useState(false);
     const [shapeShow, setShapeShow] = useState(false);
@@ -48,7 +34,7 @@ export const Home = (props) => {
         { img: Zirc, title: "Crown & Bridge", desc: "Full Contour Zirconia, Microlayered PFZ, PMMA Temporary", link: "/crownandbridge" },
         { img: ZircV, title: "Veneer", desc: "Microlayered PFZ with Structure, Stain & Glaze", link: "/veneer" },
         { img: PartialImg, title: PARTIAL_NAME, desc: PARTIAL_MATERIAL + ' — Pink or Meharry', link: "/partial" },
-        { img: Denture, title: "KPD Premier Denture", desc: "CNC-milled PMMA with hand-characterized Vita Akzent gingiva", link: "/denture" },
+        { img: KpdDentureHeroImage + "#svgView(viewBox(130,220,1960,1350))", title: "KPD Premier Denture", desc: "CNC-milled PMMA with hand-characterized Vita Akzent gingiva", link: "/denture" },
     ];
 
     const scanners = [
@@ -144,7 +130,7 @@ export const Home = (props) => {
 
 <path d="M0 534 1440 430 1440 760 0 760z" fill="url(#kpd-denture-slate)"/>
 <path d="M0 534 1440 430" stroke="#777566" strokeOpacity=".27"/>
-<g clip-path="url(#kpd-denture-surface)">
+<g clipPath="url(#kpd-denture-surface)">
 <ellipse cx="1060" cy="572" rx="355" ry="110" fill="url(#kpd-denture-pool)"/>
 <path d="M569 731 1398 594m-675 133 714-110M840 632l509-73" fill="none" stroke="#ddc9aa" opacity=".10"/>
 <rect y="425" width="1440" height="335" filter="url(#kpd-denture-grain)" opacity=".10" style={{ mixBlendMode: "soft-light" }}/>
@@ -168,17 +154,15 @@ export const Home = (props) => {
 </h1>
 <p className="kpd-denture-desc">A CNC-milled PMMA base with gingiva characterized by hand in our Central Florida lab.</p>
 <div className="kpd-denture-cta-row">
-<a className="kpd-denture-cta" href="/contactus">Talk through a denture case <span aria-hidden="true">&#8599;</span>
-</a>
-<button type="button" className="kpd-denture-case-link" aria-haspopup="dialog" aria-controls="kpd-denture-case-dialog" onClick={(event) => event.currentTarget.nextElementSibling.showModal()}>See what to send for a denture case <span aria-hidden="true">&#8595;</span>
-</button>
+<button type="button" className="kpd-denture-cta kpd-first-case-trigger" aria-haspopup="dialog" aria-controls="kpd-denture-case-dialog" onClick={(event) => event.currentTarget.parentElement.querySelector("dialog").showModal()}>Send your first case <span aria-hidden="true">&#8594;</span></button>
+<a className="kpd-denture-case-link" href="/contactus">Talk through a denture case <span aria-hidden="true">&#8599;</span></a>
 <dialog id="kpd-denture-case-dialog" className="kpd-denture-case-dialog" aria-labelledby="kpd-denture-case-title">
 <form method="dialog" className="kpd-denture-case-close-form">
-<button className="kpd-denture-case-close" type="submit" aria-label="Close denture case checklist">�</button>
+<button className="kpd-denture-case-close" type="submit" aria-label="Close denture case checklist">&#215;</button>
 </form>
 <p className="kpd-denture-kicker">KPD Premier Denture</p>
 <h2 id="kpd-denture-case-title">What to send for a denture case</h2>
-<p className="kpd-denture-case-intro">Start with the essentials below.</p>
+<p className="kpd-denture-case-intro">Have these records ready, then sign in or create your practice account to submit your case.</p>
 <dl className="kpd-denture-case-grid">
 <div>
 <dt>Digital scans or impressions</dt>
@@ -194,10 +178,11 @@ export const Home = (props) => {
 </div>
 <div>
 <dt>Gum tissue photos (optional)</dt>
-<dd>For a custom tissue shade, include clear photos of the patient's gums. We use them as a reference to hand-paint the denture base to reflect the natural tones of the surrounding tissue.</dd>
+<dd>For a custom tissue shade, upload clear gum tissue photos with the case in the KPD portal. We use them as a reference to hand-paint the denture base to reflect the natural tones of the surrounding tissue.</dd>
 </div>
 </dl>
 <p className="kpd-denture-case-note">For a duplicate, include the existing denture. If you&#8217;re planning a complex case or aren&#8217;t sure what to send, talk it through with our lab first.</p>
+<div className="kpd-first-case-actions"><a className="kpd-denture-cta" href="/signup">Create an account <span aria-hidden="true">&#8599;</span></a><a className="kpd-denture-case-contact" href="/login">Log in</a></div>
 <a className="kpd-denture-case-contact" href="/contactus">Talk through a denture case <span aria-hidden="true">&#8599;</span>
 </a>
 </dialog>
@@ -206,315 +191,128 @@ export const Home = (props) => {
 </div>
 </section>
 
-            {/* ── THREE PILLARS ── */}
-            <section className="kpd-home-benefits">
-                <div className="auto-container">
-                    <div className="row g-0">
-                        {[
-                            { icon: "fa-solid fa-award", title: "Unparalleled Quality", text: "Every restoration leaves our lab meeting the standard we'd set for our own patients." },
-                            { icon: "fa-solid fa-comments", title: "Seamless Communication", text: "Clear, fast communication from scan received to case delivered — no guesswork." },
-                            { icon: "fa-solid fa-person-running", title: "Fast Turnaround", text: "Standard production 6 business days. Rush options available." },
-                        ].map((item, i) => (
-                            <div key={i} className="service-block col-lg-4 col-md-6">
-                                <div className="inner-box">
-                                    <div className="icon-box">
-                                        <i className={item.icon}></i>
-                                        <h5 className="title"><a>{item.title}</a></h5>
-                                    </div>
-                                    <div className="text">{item.text}</div>
-                                </div>
-                            </div>
-                        ))}
+            <div className="kpd-home-story">
+                <section className="kpd-story-proof" aria-label="Working with KPD">
+                    <div className="kpd-story-shell kpd-story-proof-grid">
+                        <article><span>Quality</span><h2>Made with care</h2><p>We hold every restoration to the standard we’d set for our own patients.</p></article>
+                        <article><span>Communication</span><h2>Kept in the loop</h2><p>Clear communication from the moment we receive your scan to the day we deliver.</p></article>
+                        <article><span>Turnaround</span><h2>Plan your schedule</h2><p>Standard production is six business days. Rush options are available.</p></article>
                     </div>
-                </div>
-            </section>
+                </section>
 
-            {/* ── OUR PROMISE ── */}
-            <section className="about-section" style={{ backgroundColor: "#f8f6f1" }}>
-                <div className="auto-container">
-                    <div className="row">
-                        <div className="content-column col-lg-6 wow fadeInLeft" data-wow-delay="600ms">
-                            <div className="inner-column">
-                                <div className="sec-title">
-                                    <span className="sub-title">KPD Labs ::::::</span>
-                                    <h2>Our Promise</h2>
-                                    <div className="text" style={{ textTransform: "none", color: "#333" }}>
-                                        As a family-run dental lab based in Central Florida, we combine modern digital technology with time-tested craftsmanship to deliver restorations that exceed expectations. Our commitment goes beyond production — we streamline lab-to-doctor communication, guarantee clear timelines, and stand behind every case we deliver. From the initial scan to final placement, we're with you every step of the way.
-                                    </div>
-                                </div>
-                                <div className="btn-box">
-                                    <a href="/aboutus" className="btn theme-btn" style={{ textTransform: "none" }}>Discover More</a>
-                                </div>
-                            </div>
+                <section className="kpd-story-section kpd-story-products" id="products" aria-labelledby="kpd-story-products-title">
+                    <div className="kpd-story-shell">
+                        <div className="kpd-story-heading">
+                            <p className="kpd-story-kicker">What we make</p>
+                            <h2 id="kpd-story-products-title">Precision restorations<br /> <em>for every case.</em></h2>
                         </div>
-                        <div className="image-column col-lg-6 wow fadeInRight millvideo" data-wow-delay="600ms">
-                            <div className="inner-column">
-                                <div className="image-box">
-                                    <CustomVideoPlayer />
-                                </div>
-                            </div>
+                        <div className="kpd-story-product-grid">
+                            {products.map(p => (
+                                <a className="kpd-story-product" key={p.link} href={p.link}>
+                                    <figure><img src={p.img} alt="" loading="lazy" /></figure>
+                                    <div className="kpd-story-product-copy"><h3>{p.title}</h3><p>{p.desc}</p><span>Explore <span aria-hidden="true">&#8599;</span></span></div>
+                                </a>
+                            ))}
                         </div>
                     </div>
-                </div>
-            </section>
+                </section>
 
-            {/* ── PRODUCTS ── */}
-            <section className="service-section-two" id="products">
-                <div className="auto-container">
-                    <div className="sec-title text-center">
-                        <span className="sub-title">::::::  WHAT WE OFFER  ::::::</span>
-                        <h2>Precision Restorations<br />For Every Case</h2>
-                    </div>
-                    <div className="row">
-                        {products.map((p, i) => (
-                            <div key={i} className="service-block-two col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay={`${400 + i * 200}ms`}>
-                                <div className="inner-box">
-                                    <div className="image-box">
-                                        <figure className="image overlay-animr">
-                                            <img src={p.img} alt={p.title} className="product-pic" />
-                                        </figure>
-                                    </div>
-                                    <div className="content-box">
-                                        <h4 className="title"><a href={p.link}>{p.title}</a></h4>
-                                        <div className="text">{p.desc}</div>
-                                        <a href={p.link} className="ser-btn">Learn More <i className="fa-solid fa-angles-right"></i></a>
-                                    </div>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-
-                    {/* ── REMOVABLE PROGRAM CALLOUT ── */}
-                    <div className="kpd-home-removable-card" style={{
-                        borderTop: "3px solid #ffaa17",
-                        borderRadius: "8px",
-                        padding: "36px 48px",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "space-between",
-                        flexWrap: "wrap",
-                        gap: "24px",
-                        marginTop: "48px"
-                    }}>
-                        <div style={{ display: "flex", alignItems: "center", gap: "20px", flex: "1", minWidth: "280px" }}>
-                            <i className="fa-solid fa-shield-halved" style={{ color: "#ffaa17", fontSize: "36px", flexShrink: "0" }}></i>
-                            <div>
-                                <p style={{ color: "#ffaa17", fontSize: "10px", letterSpacing: "2px", textTransform: "uppercase", fontFamily: "'Arial', sans-serif", fontWeight: "700", marginBottom: "4px" }}>KPD Removable Program</p>
-                                <p style={{ color: "white", fontFamily: "'Georgia', serif", fontSize: "16px", margin: "0", lineHeight: "1.5" }}>
-                                    Every removable comes backed by our 30-day warranty and forever replacement program.
-                                </p>
-                            </div>
+                <section className="kpd-story-section kpd-story-program" aria-labelledby="kpd-story-program-title" id="removable-program">
+                    <div className="kpd-story-shell kpd-story-program-grid">
+                        <div className="kpd-story-heading">
+                            <p className="kpd-story-kicker">KPD Removable Program</p>
+                            <h2 id="kpd-story-program-title">Support beyond <em>delivery.</em></h2>
+                            <p>Every KPD removable comes with breakage coverage and a standing replacement discount.</p>
+                            <a className="kpd-story-button" href="/removable-program">See program details <span aria-hidden="true">&#8599;</span></a>
                         </div>
-                        <a href="/partial" style={{
-                            display: "inline-block",
-                            padding: "12px 32px",
-                            backgroundColor: "transparent",
-                            color: "#ffaa17",
-                            border: "1px solid #ffaa17",
-                            fontSize: "11px",
-                            letterSpacing: "2px",
-                            textTransform: "uppercase",
-                            fontFamily: "'Arial', sans-serif",
-                            fontWeight: "700",
-                            textDecoration: "none",
-                            whiteSpace: "nowrap"
-                        }}>Learn More →</a>
+                        <dl className="kpd-story-program-terms">
+                            <div><dt>30 days</dt><dd>Breakage warranty once the dentist and patient approve the device and it is delivered.</dd></div>
+                            <div><dt>$100 off</dt><dd>Replacement after the warranty period, for the life of the case.</dd></div>
+                        </dl>
                     </div>
-                </div>
-            </section>
+                </section>
 
-            {/* ── CONNECT YOUR SCANNER ── */}
-            <section className="kpd-home-scanners" style={{ borderTop: "3px solid #ffaa17", padding: "80px 60px" }}>
-                <div className="auto-container">
-                    {/* Header */}
-                    <div style={{ marginBottom: "60px" }}>
-                        <span style={{ fontSize: "10px", letterSpacing: "4px", textTransform: "uppercase", color: "#ffaa17", fontFamily: "'Arial', sans-serif", fontWeight: "600" }}>CONNECT</span>
-                        <h2 style={{ color: "white", fontSize: "clamp(28px, 4vw, 44px)", fontWeight: "400", letterSpacing: "-0.5px", marginTop: "12px", marginBottom: "16px" }}>
-                            Already Have an Intraoral Scanner?<br />Get Set Up With KPD.
-                        </h2>
-                        <p style={{ color: "rgba(255,255,255,0.5)", fontFamily: "'Arial', sans-serif", fontSize: "15px", maxWidth: "560px", lineHeight: "1.7", margin: "0" }}>
-                            Select your scanner below for setup instructions or to get help connecting with KPD Labs.
-                        </p>
+
+                <section className="kpd-story-section kpd-story-promise" aria-labelledby="kpd-story-promise-title">
+                    <div className="kpd-story-shell kpd-story-pair">
+                        <div className="kpd-story-heading">
+                            <p className="kpd-story-kicker">From our Central Florida lab</p>
+                            <h2 id="kpd-story-promise-title">A lab that works<br /> <em>with your practice.</em></h2>
+                            <p>We’re a family-run dental lab that pairs digital production with hands-on finishing. From the first scan to final placement, you’ll have a team you can reach and a clear timeline for each case.</p>
+                            <a className="kpd-story-button" href="/aboutus">Meet KPD <span aria-hidden="true">&#8599;</span></a>
+                        </div>
+                        <div className="kpd-story-video"><CustomVideoPlayer /></div>
                     </div>
+                </section>
 
-                    {/* Logo grid — fully inline, no template classes */}
-                    <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(4, 1fr)", gap: "2px", backgroundColor: "rgba(255,170,23,0.1)" }}>
+                <section className="kpd-story-section kpd-story-connect" aria-labelledby="kpd-story-connect-title">
+                    <div className="kpd-story-shell">
+                        <div className="kpd-story-heading">
+                            <p className="kpd-story-kicker">Digital workflow</p>
+                            <h2 id="kpd-story-connect-title">Already have a scanner?<br /> <em>Connect with KPD.</em></h2>
+                            <p>Choose your scanner for setup instructions and help sending your first case.</p>
+                        </div>
+                        <div className="kpd-story-scanner-grid">
+                            {scanners.map((scanner, i) => (
+                                <div className="kpd-story-scanner" key={scanner.name}>
+                                    <button type="button" aria-expanded={scanner.show} aria-controls={`kpd-story-setup-${i}`} onClick={scanner.toggle}>
+                                        <img src={scanner.img} alt="" loading="lazy" />
+                                        <span>{scanner.cardLabel || scanner.name}</span><span className="kpd-story-plus" aria-hidden="true">{scanner.show ? "−" : "+"}</span>
+                                    </button>
+                                </div>
+                            ))}
+                        </div>
                         {scanners.map((scanner, i) => (
-                            <div key={i} className="kpd-home-scanner-tile">
-                                {/* Logo button */}
-                                <div
-                                    onClick={scanner.toggle}
-                                    style={{
-                                        display: "flex",
-                                        flexDirection: "column",
-                                        alignItems: "center",
-                                        justifyContent: "center",
-                                        padding: "40px 24px 24px",
-                                        cursor: "pointer",
-                                        borderBottom: scanner.show ? "2px solid #ffaa17" : "2px solid transparent",
-                                        transition: "border-color 0.2s ease"
-                                    }}
-                                >
-                                    <img
-                                        src={scanner.img}
-                                        alt={scanner.logoAlt || scanner.name}
-                                        style={{
-                                            maxHeight: "70px",
-                                            maxWidth: "160px",
-                                            width: "auto",
-                                            objectFit: "contain",
-                                            filter: "brightness(0) invert(1)",
-                                            opacity: scanner.show ? "1" : "0.6",
-                                            transition: "opacity 0.2s ease"
-                                        }}
-                                    />
-                                    {scanner.cardLabel && (
-                                        <span style={{ color: "white", fontSize: "15px", fontWeight: "600", marginTop: "12px" }}>
-                                            {scanner.cardLabel}
-                                        </span>
-                                    )}
-                                    <i
-                                        className={scanner.show ? "fa-solid fa-angle-up" : "fa-solid fa-angle-down"}
-                                        style={{ color: "#ffaa17", fontSize: "14px", marginTop: "20px" }}
-                                    ></i>
-                                </div>
-
-                                {/* Steps dropdown */}
-                                {scanner.show && (
-                                    <div style={{ padding: "24px 28px 32px", borderTop: "1px solid rgba(255,255,255,0.08)" }}>
-                                        <p style={{ color: "#ffaa17", fontSize: "10px", letterSpacing: "2px", textTransform: "uppercase", fontFamily: "'Arial', sans-serif", fontWeight: "700", marginBottom: "16px" }}>
-                                            {scanner.name} Setup
-                                        </p>
-                                        <ol style={{ paddingLeft: "18px", margin: "0" }}>
-                                            {scanner.steps.map((step, j) => (
-                                                <li key={j} style={{ marginBottom: "10px", fontFamily: "'Arial', sans-serif", fontSize: "13px", color: "rgba(255,255,255,0.6)", lineHeight: "1.7" }}>
-                                                    {step}
-                                                </li>
-                                            ))}
-                                        </ol>
-                                    </div>
-                                )}
+                            <div key={scanner.name} id={`kpd-story-setup-${i}`} className="kpd-story-scanner-steps" hidden={!scanner.show}>
+                                <h3>{scanner.name} setup</h3>
+                                <ol>{scanner.steps.map((step, j) => <li key={j}>{step}</li>)}</ol>
                             </div>
                         ))}
                     </div>
-                </div>
-            </section>
+                </section>
 
-            {/* ── FAQ + BLOG ── */}
-            <section className="faqs-section" style={{ backgroundColor: "#F6F6F6" }}>
-                <div className="auto-container">
-                    <div className="row">
-                        <div className="faq-column col-lg-6 wow fadeInUp" data-wow-delay="400ms">
-                            <div className="inner-column">
-                                <div className="sec-title">
-                                    <span className="sub-title">QUESTIONS & ANSWERS ::::::</span>
-                                    <h2>Frequently Asked<br />Questions</h2>
-                                </div>
-                                <ul className="accordion-box">
-                                    {[
-                                        {
-                                            state: faq1, setState: setFaq1,
-                                            q: "How do I get started with KPD?",
-                                            a: <span>Click <a href="/signup">sign up</a> to create an account. Feel free to <a href="/contactus">contact us</a> with any questions about getting started.</span>
-                                        },
-                                        {
-                                            state: faq2, setState: setFaq2,
-                                            q: "What products does KPD offer?",
-                                            a: "Crown & Bridge (Full Contour Zirconia, Microlayered PFZ, PMMA Temporary), Veneers (Microlayered PFZ), KPD Premier Partial (Flexible PMMA with Gingival Composite), and KPD Premier Denture. Visit our Products pages for full details on each."
-                                        },
-                                        {
-                                            state: faq3, setState: setFaq3,
-                                            q: "What are KPD's terms?",
-                                            a: <span>Review our full <a href="/terms">terms and conditions here</a>.</span>
-                                        },
-                                        {
-                                            state: faq4, setState: setFaq4,
-                                            q: "What is KPD's turnaround time?",
-                                            a: "Standard production is 6 business days. Rush production options are available — contact us to discuss your timeline."
-                                        },
-                                    ].map((faq, i) => (
-                                        <li key={i} className={`accordion block ${faq.state ? 'active-block' : ''}`}>
-                                            <div className={`acc-btn ${faq.state ? 'active' : ''}`}
-                                                onClick={() => faq.setState(!faq.state)}>
-                                                {faq.q}
-                                                <i className="icon fas fa-angle-right"></i>
-                                            </div>
-                                            <div className={`acc-content ${faq.state ? 'current' : ''}`}>
-                                                <div className="content">
-                                                    <div className="text">{faq.a}</div>
-                                                </div>
-                                            </div>
-                                        </li>
-                                    ))}
-                                </ul>
+                <section className="kpd-story-section kpd-story-answers" aria-labelledby="kpd-story-faq-title">
+                    <div className="kpd-story-shell kpd-story-pair">
+                        <div>
+                            <div className="kpd-story-heading">
+                                <p className="kpd-story-kicker">Questions &amp; answers</p>
+                                <h2 id="kpd-story-faq-title">Before your <em>first case.</em></h2>
+                            </div>
+                            <div className="kpd-story-faq">
+                                {[
+                                    ["How do I get started with KPD?", <span><a href="/signup">Create an account</a> or <a href="/contactus">contact us</a> with questions about getting started.</span>],
+                                    ["What products does KPD offer?", "Crown & Bridge (Full Contour Zirconia, Microlayered PFZ, PMMA Temporary), Veneers (Microlayered PFZ), KPD Premier Partial (Flexible PMMA with Gingival Composite), and KPD Premier Denture."],
+                                    ["What are KPD’s terms?", <a href="/terms">Read our terms and conditions.</a>],
+                                    ["What is KPD’s turnaround time?", <span>Standard production is six business days. <a href="/contactus">Contact us</a> to discuss rush options.</span>],
+                                ].map(([question, answer]) => <details key={question}><summary>{question}<span className="kpd-story-plus" aria-hidden="true" /></summary><p>{answer}</p></details>)}
                             </div>
                         </div>
+                        <aside className="kpd-story-journal">
+                            <p className="kpd-story-kicker">From the lab</p>
+                            <h3>Super-high-translucency zirconia with MiYO</h3>
+                            <p>A closer look at aesthetics and function in anterior and posterior restorations.</p>
+                            <a className="kpd-story-button" href="/blogs">Browse the lab journal <span aria-hidden="true">&#8599;</span></a>
+                        </aside>
+                    </div>
+                </section>
 
-                        <div className="image-column col-lg-6 kpd-home-lab-panel" style={{ backgroundImage: `url(${Layer11})`, paddingRight: "20px" }}>
-                            <div className="inner-column" style={{ paddingTop: "20px" }}>
-                                <div className="image-box text-center">
-                                    <span style={{ color: "#ffaa17", fontSize: "10px", letterSpacing: "3px", textTransform: "uppercase", fontFamily: "'Arial', sans-serif", fontWeight: "700" }}>Latest from KPD</span>
-                                    <h2 style={{ color: "white", marginTop: "12px" }}>From the Lab</h2>
-                                    <h4 style={{ color: "rgba(255,255,255,0.8)", fontWeight: "400", lineHeight: "1.5", marginTop: "16px" }}>
-                                        The Aesthetic and Functional Benefits of Super High Translucent Zirconia Finished with MiYO Liquid Ceramics for Anterior and Posterior Restorations
-                                    </h4>
-                                    <span style={{ color: "#b9b9b2", fontFamily: "'Arial', sans-serif", fontSize: "12px", letterSpacing: "1px" }}>
-                                        June 26, 2024
-                                    </span>
-                                    <div style={{ paddingTop: "28px" }} className="btn-box">
-                                        <a href="/blogs" className="theme-btn">All Blog Posts</a>
-                                    </div>
-                                </div>
-                            </div>
+                <section className="kpd-story-section kpd-story-start" aria-labelledby="kpd-story-start-title">
+                    <div className="kpd-story-shell kpd-story-start-inner">
+                        <div className="kpd-story-heading">
+                            <p className="kpd-story-kicker">Work with KPD</p>
+                            <h2 id="kpd-story-start-title">Ready to send <em>your first case?</em></h2>
+                            <p className="kpd-first-case-intro">Create a practice account to submit your case. Already work with us? Log in.</p>
+                        </div>
+                        <div className="kpd-story-actions">
+                            <a className="kpd-story-button kpd-story-primary" href="/signup">Create an account <span aria-hidden="true">&#8599;</span></a>
+                            <a className="kpd-story-button" href="/login">Log in <span aria-hidden="true">&#8599;</span></a>
+                            <a className="kpd-story-button" href="/pricing">Request pricing <span aria-hidden="true">&#8599;</span></a>
                         </div>
                     </div>
-                </div>
-            </section>
+                </section>
+            </div>
 
-            {/* ── BOTTOM CTA ── */}
-            <section className="kpd-home-bottom-cta" style={{ borderTop: "3px solid #ffaa17", padding: "80px 60px" }}>
-                <div className="auto-container">
-                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "32px" }}>
-                        <div style={{ flex: "1", minWidth: "280px" }}>
-                            <p style={{ color: "#ffaa17", fontSize: "10px", letterSpacing: "4px", textTransform: "uppercase", fontFamily: "'Arial', sans-serif", fontWeight: "600", marginBottom: "12px" }}>
-                                Ready to get started?
-                            </p>
-                            <h3 style={{ color: "white", fontSize: "clamp(22px, 3vw, 36px)", fontWeight: "400", fontFamily: "'Georgia', serif", letterSpacing: "-0.5px", margin: "0", lineHeight: "1.3" }}>
-                                Experience the KPD difference — precision craftsmanship, delivered on time.
-                            </h3>
-                        </div>
-                        <div style={{ display: "flex", gap: "16px", flexWrap: "wrap", alignItems: "center" }}>
-                            <a href="/signup" style={{
-                                display: "inline-block",
-                                padding: "16px 48px",
-                                backgroundColor: "#ffaa17",
-                                color: "#222429",
-                                textDecoration: "none",
-                                fontSize: "12px",
-                                letterSpacing: "2px",
-                                textTransform: "uppercase",
-                                fontFamily: "'Arial', sans-serif",
-                                fontWeight: "700",
-                                whiteSpace: "nowrap"
-                            }}>Send Us a Case</a>
-                            <a href="/pricing" style={{
-                                display: "inline-block",
-                                padding: "16px 48px",
-                                backgroundColor: "transparent",
-                                color: "white",
-                                border: "1px solid rgba(255,255,255,0.3)",
-                                textDecoration: "none",
-                                fontSize: "12px",
-                                letterSpacing: "2px",
-                                textTransform: "uppercase",
-                                fontFamily: "'Arial', sans-serif",
-                                fontWeight: "700",
-                                whiteSpace: "nowrap"
-                            }}>Request Pricing</a>
-                        </div>
-                    </div>
-                </div>
-            </section>
+
 
         </div>
         : <Navigate to={`/account/${sessionStorage.getItem("id")}`} />}

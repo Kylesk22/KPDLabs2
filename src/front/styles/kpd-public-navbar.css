@@ -106,3 +106,116 @@
     .kpd-nav-brand span { padding-left: 7px; font-size: .575rem; }
 }
 @media print { .kpd-public-nav { display: none !important; } }
+
+/* Web logo: retain warm gold; only the navbar gets the soft light. */
+.kpd-nav-brand img, .kpd-story-footer-brand img {
+    filter: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cfilter%20id%3D%22warm-gold%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeColorMatrix%20type%3D%22matrix%22%20values%3D%22.90%20.10%200%200%200%20.17%20.83%200%200%200%200%20.38%20.62%200%200%200%200%200%201%200%22%2F%3E%3C%2Ffilter%3E%3C%2Fsvg%3E#warm-gold");
+}
+.kpd-nav-brand {
+    position: relative;
+    isolation: isolate;
+}
+.kpd-nav-brand::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    inset: -12px auto -9px -15px;
+    width: 133px;
+    background: radial-gradient(ellipse 55px 42px at 46% 49%,
+        rgba(247, 196, 132, .23) 0%,
+        rgba(222, 165, 104, .10) 43%,
+        rgba(217, 155, 99, .035) 72%, transparent 100%);
+}
+@media (max-width: 767px) {
+    .kpd-nav-brand::before { width: 113px; background-position: -5px center; }
+}
+
+/* Optional local comparison: soft-edged beam from the upper right. */
+.kpd-nav-brand--beam::before {
+    --beam-x: 108px;
+    --beam-y: 2px;
+    background:
+        radial-gradient(ellipse 10px 5px at var(--beam-x) var(--beam-y),
+            rgba(250, 218, 170, .22), transparent 100%),
+        conic-gradient(at var(--beam-x) var(--beam-y),
+            transparent 0deg 174deg, rgba(223, 179, 119, .09) 197deg,
+            rgba(244, 201, 144, .22) 216deg, rgba(248, 207, 154, .27) 232deg,
+            rgba(233, 189, 127, .16) 253deg, transparent 273deg),
+        radial-gradient(ellipse 48px 26px at 46% 52%,
+            rgba(241, 189, 127, .12), transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 53%, transparent 95%), linear-gradient(to right, transparent, #000 24%, #000 96%, transparent);
+    mask-composite: intersect;
+}
+@media (max-width: 767px) {
+    .kpd-nav-brand--beam::before { --beam-x: 92px; background-position: 0 0; }
+}
+
+/* Mirror the visible beam without affecting the centered-glow fallback. */
+.kpd-nav-brand--beam-left::before {
+    --beam-x: 14px;
+    background:
+        radial-gradient(ellipse 10px 5px at var(--beam-x) var(--beam-y),
+            rgba(250, 218, 170, .22), transparent 100%),
+        conic-gradient(at var(--beam-x) var(--beam-y),
+            transparent 0deg 87deg, rgba(233, 189, 127, .16) 107deg,
+            rgba(248, 207, 154, .27) 128deg, rgba(244, 201, 144, .22) 144deg,
+            rgba(223, 179, 119, .09) 163deg, transparent 186deg),
+        radial-gradient(ellipse 48px 26px at 46% 52%,
+            rgba(241, 189, 127, .12), transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 53%, transparent 95%),
+        linear-gradient(to right, transparent, #000 8%, #000 82%, transparent);
+}
+@media (max-width: 767px) {
+    .kpd-nav-brand--beam-left::before { --beam-x: 9px; }
+}
+
+/* Local comparison: a wide downlight centered on the wordmark divider. */
+.kpd-nav-brand--beam-center::before {
+    --beam-x: 126px;
+    --beam-y: 3px;
+    left: -25px;
+    width: 266px;
+    background:
+        radial-gradient(ellipse 12px 5px at var(--beam-x) var(--beam-y),
+            rgba(250, 218, 170, .21), transparent 100%),
+        conic-gradient(at var(--beam-x) var(--beam-y),
+            transparent 0deg 99deg, rgba(223, 179, 119, .08) 112deg,
+            rgba(244, 201, 144, .17) 130deg, rgba(248, 207, 154, .24) 155deg,
+            rgba(248, 207, 154, .26) 180deg, rgba(248, 207, 154, .24) 205deg,
+            rgba(244, 201, 144, .17) 230deg, rgba(223, 179, 119, .08) 248deg,
+            transparent 261deg),
+        radial-gradient(ellipse 100px 31px at var(--beam-x) 52%,
+            rgba(241, 189, 127, .11), transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 57%, transparent 100%),
+        linear-gradient(to right, transparent, #000 17%, #000 80%, transparent);
+}
+@media (max-width: 767px) {
+    .kpd-nav-brand--beam-center::before { --beam-x: 104px; left: -20px; width: 225px; }
+}
+@media (max-width: 360px) {
+    .kpd-nav-brand--beam-center::before { --beam-x: 100px; }
+}
+
+/* Local comparison: diffuse light at the divider, without a beam or source. */
+.kpd-nav-brand--glow-center::before {
+    --glow-x: 126px;
+    left: -25px;
+    width: 266px;
+    background: radial-gradient(ellipse var(--glow-radius, 136px) 37px at var(--glow-x) 49%,
+        rgba(247, 196, 132, .20),
+        rgba(222, 165, 104, .10) 43%,
+        rgba(217, 155, 99, .035) 72%, transparent 100%);
+}
+@media (max-width: 767px) {
+    .kpd-nav-brand--glow-center::before {
+        --glow-x: 104px;
+        --glow-radius: 118px;
+        left: -20px;
+        width: 225px;
+        background-position: 0 0;
+    }
+}
+@media (max-width: 360px) {
+    .kpd-nav-brand--glow-center::before { --glow-x: 100px; }
+}

@@ -16,6 +16,7 @@ const email = "kpdlabs@kpdlabs.com";
 export function PublicNavbar() {
     const root = useRef(null);
     const { pathname } = useLocation();
+    const brandClass = pathname === "/" ? "kpd-nav-brand kpd-nav-brand--beam kpd-nav-brand--beam-center" : "kpd-nav-brand";
     const current = href => pathname === href ? "page" : undefined;
     const activeProduct = products.some(([href]) => href === pathname);
 
@@ -48,12 +49,12 @@ export function PublicNavbar() {
     </>;
     const actions = () => <>
         <a className="kpd-nav-login" href="/login">Login</a>
-        <a className="kpd-nav-cta" href="/signup">Get Started <span aria-hidden="true">&#8599;</span></a>
+        <a className="kpd-nav-cta" href="/signup">Create an account <span aria-hidden="true">&#8599;</span></a>
     </>;
 
     return <header className="kpd-public-nav no-print" ref={root} onKeyDown={closeWithEscape}>
         <div className="kpd-nav-inner">
-            <a className="kpd-nav-brand" href="/" aria-label="Kronemeyer Precision Dental Laboratories home">
+            <a className={brandClass} href="/" aria-label="Kronemeyer Precision Dental Laboratories home">
                 <img src={logo} width="1008" height="638" alt="" />
                 <span>Dental<br />Laboratories</span>
             </a>

@@ -190,7 +190,7 @@ export const Denture = props => {
                 <link rel="canonical" href="https://kpdlabs.com/denture" />
             </Helmet>
             {/* Hero */}
-            <div style={{
+            <div className="kpd-linked-hero" style={{
                 ...styles.hero,
                 backgroundImage: `linear-gradient(to bottom, rgba(10,10,10,0.7) 0%, rgba(10,10,10,0.85) 100%), url(${Intro})`
             }}>
@@ -278,7 +278,7 @@ export const Denture = props => {
                 <div style={styles.prepInner}>
                     <div style={styles.prepLeft}>
                         <p style={styles.eyebrow}>Submission Guidelines</p>
-                        <h3 style={styles.prepTitle}>Setting the Case Up for Success</h3>
+                        <h3 id="submission-guidelines" style={styles.prepTitle}>Setting the Case Up for Success</h3>
                     </div>
                     <div style={styles.prepRight}>
                         <p style={styles.prepText}>We prefer full-arch digital scans, but also accept physical impressions. Include a bite registration and your shade selection, with any tooth mold preference. For a duplicate, include the existing denture.</p>

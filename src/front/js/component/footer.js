@@ -9,6 +9,10 @@ import "../../styles/style.css";
 import "../../styles/animate.css";
 import "../../styles/adminSingle.css";
 
+import "../../styles/kpd-home-story.css";
+
+const publicPages = new Set(["/", "/aboutus", "/crownandbridge", "/veneer", "/partial", "/denture", "/resources", "/pricing", "/contactus", "/login", "/signup", "/removable-program", "/terms", "/blogs", "/blogs/blog1", "/blogs/blog2", "/blogs/blog3", "/forgot"]);
+
 export const Footer = () => {
     const { pathname } = useLocation();
     const currentYear = new Date().getFullYear();
@@ -20,7 +24,7 @@ export const Footer = () => {
         return () => window.removeEventListener("resize", handleResize);
     }, []);
 
-    if (pathname === "/" && !sessionStorage.getItem("id")) {
+    if (publicPages.has(pathname.toLowerCase().replace(/\/$/, "") || "/") && !sessionStorage.getItem("id")) {
         return <footer className="kpd-story-footer no-print">
             <div className="kpd-story-shell">
                 <div className="kpd-story-footer-grid">
@@ -39,7 +43,7 @@ export const Footer = () => {
                     <nav aria-label="Footer practice links">
                         <h2>For practices</h2>
                         <a href="/aboutus">About KPD</a>
-                        <a href="/resources">Resources</a>
+                        {pathname === "/" && <a href="/resources">Resources</a>}
                         <a href="/pricing">Pricing</a>
                         <a href="/contactus">Contact us</a>
                     </nav>

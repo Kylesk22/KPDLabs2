@@ -3,8 +3,9 @@ import KPDShipping from "./pages/KPDShipping";
 import { createBrowserHistory } from "history";
 const navigationHistory = createBrowserHistory();
 import React, { useContext, useState, useEffect } from "react";
-import { unstable_HistoryRouter as BrowserRouter, Route, Routes } from "react-router-dom";
+import { unstable_HistoryRouter as BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import ScrollToTop from "./component/scrollToTop";
+import "../styles/kpd-linked-pages.css";
 
 import { Home } from "./pages/home";
 
@@ -45,6 +46,18 @@ import Orb from "../../front/img/image.png";
 
 
 
+const publicDeepLinks = { "/": new Set(["#products", "#kpd-story-connect-title"]), "/denture": new Set(["#submission-guidelines"]) };
+
+function PublicDeepLinkScroll() {
+    const { pathname, hash } = useLocation();
+    useEffect(() => {
+        if (!publicDeepLinks[pathname]?.has(hash)) return;
+        const frame = requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView());
+        return () => cancelAnimationFrame(frame);
+    }, [pathname, hash]);
+    return null;
+}
+
 //create your first component
 const Layout = () => {
     //the basename is used when your project is published in a subdirectory and not in the root of the domain
@@ -72,6 +85,7 @@ const Layout = () => {
          <AuthProvider navigationHistory={navigationHistory}>
             <BrowserRouter basename={basename} history={navigationHistory}>
                 <ScrollToTop>
+                    <PublicDeepLinkScroll />
                     <SessionContent><Navbar setUserPage = {setUserPage} movbileActive={mobileActive} setMobileActive={setMobileActive} logState ={loggedIn} updateLogState={setLoggedIn}/>
                     <Routes>
                         {/* <Route element={<Demo />} path="/demo" />

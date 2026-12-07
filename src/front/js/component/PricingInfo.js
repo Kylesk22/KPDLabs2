@@ -426,7 +426,7 @@ export const PricingInfo = props => {
             </Helmet>
 
             {/* Hero */}
-            <div style={styles.hero}>
+            <div className="kpd-linked-hero kpd-linked-hero--pricing" style={styles.hero}>
                 <div style={styles.heroGlow} />
                 <div style={styles.heroContent}>
                     <p style={styles.heroEyebrow}>Kronemeyer Precision Dental Laboratories</p>

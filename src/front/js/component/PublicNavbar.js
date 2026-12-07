@@ -16,7 +16,7 @@ const email = "kpdlabs@kpdlabs.com";
 export function PublicNavbar() {
     const root = useRef(null);
     const { pathname } = useLocation();
-    const brandClass = pathname === "/" ? "kpd-nav-brand kpd-nav-brand--beam kpd-nav-brand--beam-center" : "kpd-nav-brand";
+    const brandClass = /^\/admin(?:\/|$)/i.test(pathname) ? "kpd-nav-brand" : "kpd-nav-brand kpd-nav-brand--beam kpd-nav-brand--beam-center";
     const current = href => pathname === href ? "page" : undefined;
     const activeProduct = products.some(([href]) => href === pathname);
 

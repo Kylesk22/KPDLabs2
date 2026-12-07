@@ -6,7 +6,7 @@ import "../../styles/slick.css";
 import "../../styles/style.css";
 import "../../styles/animate.css";
 import { Navigate } from "react-router-dom";
-import CustomVideoPlayer from "../component/CustomVideoPlayer";
+import BenchPhoto from "../../img/kpd-bench-hand-finishing.png";
 // Use one loader for this SVG; the shared image and font rules both match .svg.
 import KpdDentureHeroImage from "!!file-loader?name=[name].[ext]!../../img/kpd-premier-denture-hero-owned.svg";
 import "../../styles/kpd-denture-hero.css";
@@ -241,7 +241,10 @@ export const Home = (props) => {
                             <p>We’re a family-run dental lab that pairs digital production with hands-on finishing. From the first scan to final placement, you’ll have a team you can reach and a clear timeline for each case.</p>
                             <a className="kpd-story-button" href="/aboutus">Meet KPD <span aria-hidden="true">&#8599;</span></a>
                         </div>
-                        <div className="kpd-story-video"><CustomVideoPlayer /></div>
+                        <figure className="kpd-story-video" style={{ margin: 0 }}>
+                            <img src={BenchPhoto} alt="Illustration of denture hand-finishing at the KPD lab bench" width="1254" height="1254" loading="lazy" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "4 / 3", objectFit: "cover", objectPosition: "center 58%" }} />
+                            <figcaption style={{ fontSize: "0.8rem", padding: "10px 14px", color: "#ded4c6" }}>Illustration of denture hand-finishing</figcaption>
+                        </figure>
                     </div>
                 </section>
 

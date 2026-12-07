@@ -232,7 +232,7 @@ export const Forgot = props => {
 
 
     return(
-        <div style={{paddingTop: "200px", paddingBottom: "500px", textAlign: "center", backgroundImage: `url(${Intro})`}}>
+        <div className="kpd-access-page" style={{paddingTop: "200px", paddingBottom: "500px", textAlign: "center", backgroundImage: `url(${Intro})`}}>
             <h2 style={{color: "white"}}>Password Recovery</h2>
              <div className="form container form container-fluid"  style={{width: "400px"}}>
                 <div className="form-group">

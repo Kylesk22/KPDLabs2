@@ -190,7 +190,7 @@
     mask-image: linear-gradient(to bottom, #000 0%, #000 57%, transparent 100%),
         linear-gradient(to right, transparent, #000 17%, #000 80%, transparent);
 }
-@media (max-width: 767px) {
+@media (max-width: 1050px) {
     .kpd-nav-brand--beam-center::before { --beam-x: 104px; left: -20px; width: 225px; }
 }
 @media (max-width: 360px) {

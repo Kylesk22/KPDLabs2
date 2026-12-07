@@ -1,129 +1,34 @@
-import React, { useContext, useState, useEffect } from "react";
-import { Context } from "../store/appContext";
-import "../../styles/home.css";
-import "../../styles/slick-theme.css"
-import "../../styles/slick.css"
-import "../../styles/style.css"
+import React from "react";
+import { PublicInfoPage, InfoCta } from "./PublicInfoPage";
 
-import Logo from "../../img/KPD-Transparent.png"
-import { Login } from "../component/Login";
-import Crowns from "../../img/pexels-cottonbro-studio-6502306.jpg"
-import { Link, Navigate } from "react-router-dom";
-import { Modal } from 'react-bootstrap';
-import Kyle from "../../img/Kyle.png"
-import Laurie from "../../img/Laurie.jpg"
-import Casey from "../../img/casey2.jpg"
+const studies = [
+    ["The wear of polished and glazed zirconia against enamel", "A study on enamel wear against polished and glazed zirconia surfaces.", "https://pubmed.ncbi.nlm.nih.gov/23328193/"],
+    ["Natural teeth wear opposite glazed and polished ceramic crowns", "A systematic review comparing wear against different ceramic surface finishes.", "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9807933/"],
+];
 
-import Intro from "../../img/footer-flip.jpg"
-
-import AboutBKG from "../../img/testi-bg.jpg"
-import CustomVideoPlayer from "../component/CustomVideoPlayer"
-import MillingClip from "../../img/MillingClip1080p.mp4"
-import Lines from "../../img/lines.jpg"
-import Crown from "../../img/Crown.png"
-import Denture from "../../img/Denture.jpg"
-
-
-export const Resources = props => {
-
-    // function sendEmail() {
-    //     var recipient = "kpdlabs@kpdlabs.com";
-    //     var subject = "Feedback";
-    
-    //     window.location.href = "mailto:" + recipient + "?subject=" + encodeURIComponent(subject);
-    // }
-
-    const url = process.env.BACKEND_URL
-
-
-//       useEffect(()=>{
-        
-//         const options = {
-//             method:"GET"
-
-//         }
-//         fetch(`${url}/blogs`, options)
-//         .then((res)=> {
-//             if (res.ok) {
-//                 return res.json()
-//                 .then((data)=>{
-//                     console.log(data)
-//                 })}
-            
-//             })
-       
-//         .catch((err)=> {
-//             console.log(err);
-//             alert("Error displaying blogs")
-//     })
-//   }, [])
-
-return(
-<>
-<div className="page-wrapper">
-
-
-
-	<section className="banner-slide about-us-page" style={{backgroundImage: `url(${Intro})`, position: "relative", backgroundSize: "cover", backgroundRepeat: "no-repeat", marginTop: "125px", padding: "110px, 0, 110px", minHeight: "350px"}}>
-		<div className="auto-container">
-			<div className="title-outer text-center">
-				<h1 className="title" style={{color: "white", fontSize: "64px", marginBottom: "17px", paddingTop: "100px", fontWeight: "700"}}>Resources</h1>
-				<ul className="page-breadcrumb">
-					<li><a href="/">Home</a></li>
-                    <li><i className="fa-solid fa-angle-right"></i></li>
-					<li>Resources</li>
-				</ul>
-			</div>
-		</div>
-	</section>
-
-  
-
- 
- 
-
-
-  
-
-  <section className="team-section" >
-    <div className="auto-container">
-      <div className="sec-title text-center"> <span className="sub-title">::::::  Resources  ::::::</span>
-        {/* <h2>Blogs</h2> */}
-      </div>
-      
-      <div className="row" style={{paddingTop: "50px"}}> 
-  
-        <div style={{border: "4px solid #ffaa17"}} className="col-6 text-center">
-            <a href="https://pubmed.ncbi.nlm.nih.gov/23328193/" target="_blank">
-                <h3>The Difference Between Polished and Glazed Crowns and the Benefits of Polishing</h3>
-                
-                <h4>The wear of polished and glazed zirconia against enamel - PubMed</h4>
-            </a>
-                        
-        </div>
-        <div style={{border: "4px solid #ffaa17"}} className="col-6 text-center">
-             <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9807933/" target="_blank">
-                <h3>Natural teeth wear opposite to glazed and polished ceramic crowns: A systematic review</h3>
-                
-                <h4>The wear of polished and glazed zirconia against enamel - PubMed</h4>
-            </a>
-
-        </div>
-      </div>
-    </div>
-  </section>
-
-  
-
-  
-
-
-</div>
-
-
-
-
-<div className="scroll-to-top scroll-to-target" data-target="html"><span className="fa fa-angle-up"></span></div>
-</>
-
-)}
+export function Resources() {
+    return <PublicInfoPage label="Resources" title="Resources for your practice."
+        intro="Find what to send with a case, how to connect your scanner, and research on the materials and finishes we work with.">
+        <section className="kpd-info-band">
+            <div className="kpd-info-shell">
+                <p className="kpd-info-kicker">Case preparation</p>
+                <h2>Get ready to send a case.</h2>
+                <div className="kpd-info-grid">
+                    <a className="kpd-info-card" href="/#kpd-story-connect-title"><span className="kpd-info-tag">Digital workflow</span><h3>Connect your scanner</h3><p>Setup guidance for iTero, DS Core, 3Shape, and Medit.</p><span className="kpd-info-link">View scanner setup →</span></a>
+                    <a className="kpd-info-card" href="/denture#submission-guidelines"><span className="kpd-info-tag">Removables</span><h3>What to send for a denture</h3><p>Digital scans are preferred; physical impressions are accepted. See what to include with either, plus when photos can help.</p><span className="kpd-info-link">View submission guidelines →</span></a>
+                    <a className="kpd-info-card" href="/removable-program"><span className="kpd-info-tag">After delivery</span><h3>Removable Program</h3><p>See what’s covered, from breakage to the replacement program.</p><span className="kpd-info-link">View program details →</span></a>
+                </div>
+            </div>
+        </section>
+        <section className="kpd-info-band kpd-info-ivory">
+            <div className="kpd-info-shell">
+                <p className="kpd-info-kicker">Clinical reading</p>
+                <h2>Research worth a closer look.</h2>
+                <div className="kpd-info-grid kpd-info-two">
+                    {studies.map(([title, summary, url]) => <a key={url} className="kpd-info-card" href={url}><span className="kpd-info-tag">Published research</span><h3>{title}</h3><p>{summary}</p><span className="kpd-info-link">Read the paper ↗</span></a>)}
+                </div>
+            </div>
+        </section>
+        <InfoCta title="Want to talk through a specific case?" text="We can help you figure out what to send." href="/contactus" action="Contact the lab" />
+    </PublicInfoPage>;
+}

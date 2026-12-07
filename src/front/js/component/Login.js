@@ -71,7 +71,7 @@ export const Login = props => {
     return(
         <div className="">
             {(!loggedIn)? 
-            <div style={{paddingTop: "200px", textAlign: "center", justifyContent: "center", backgroundImage: `url(${Intro})`}}>
+            <div className="kpd-access-page" style={{paddingTop: "200px", textAlign: "center", justifyContent: "center", backgroundImage: `url(${Intro})`}}>
             <h2 style={{color: "white"}}>Login</h2> 
             <div className="form container form container-fluid" onSubmit={submitHandler} style={{width: "300px"}}>
                 <div className="form-group">

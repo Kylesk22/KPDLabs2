@@ -1,0 +1,67 @@
+/* Public pages only. Keep route content, photos and actions where they belong. */
+.kpd-linked-hero {
+    position: relative;
+    isolation: isolate;
+    display: grid !important;
+    place-items: center;
+    min-height: clamp(250px, 38vw, 410px) !important;
+    margin-top: 0 !important;
+    padding: clamp(52px, 7vw, 100px) clamp(18px, 5vw, 64px) !important;
+    background-color: #191c1c;
+    border-bottom: 1px solid rgba(225, 185, 132, .26);
+    text-align: center;
+}
+.kpd-linked-hero--legacy { background-position: center; }
+.kpd-linked-hero--legacy::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, rgba(20,23,22,.90), rgba(24,28,27,.66), rgba(20,23,22,.84));
+}
+.kpd-linked-hero h1,
+.kpd-access-page h2 {
+    padding-top: 0 !important;
+    color: #fff4e5 !important;
+    font-family: Georgia, serif !important;
+    font-size: clamp(2.3rem, 5.5vw, 4.75rem) !important;
+    font-weight: 400 !important;
+    line-height: 1.07 !important;
+    letter-spacing: -.042em !important;
+    text-transform: none !important;
+    overflow-wrap: anywhere;
+}
+.kpd-linked-hero .page-breadcrumb { margin-bottom: 0; }
+.kpd-linked-hero--pricing { min-height: clamp(370px, 44vw, 550px) !important; }
+.kpd-access-page {
+    position: relative;
+    isolation: isolate;
+    margin: 0 !important;
+    min-height: 52vh;
+    padding: clamp(46px, 6vw, 84px) 16px !important;
+    color: #fff4e5;
+    background-color: #191c1c;
+    background-size: cover;
+    background-position: center;
+}
+.kpd-access-page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background: linear-gradient(115deg,rgba(20,23,22,.95),rgba(27,30,29,.86));
+}
+.kpd-access-page h2 { font-size: clamp(2rem, 5vw, 3.5rem) !important; }
+.kpd-access-page .form { max-width: min(100%, 600px) !important; }
+.kpd-access-page .btn-primary {
+    background: #e8c18d;
+    border-color: #e8c18d;
+    color: #24190e;
+    font-weight: 650;
+}
+.kpd-access-page .btn-primary:hover { background: #f4d4ae; border-color: #f4d4ae; color: #24190e; }
+.kpd-access-page .text-muted { color: #d2c6b6 !important; }
+@media (max-width: 620px) {
+    .kpd-linked-hero--legacy + .terms-section { padding-inline: 22px !important; }
+}

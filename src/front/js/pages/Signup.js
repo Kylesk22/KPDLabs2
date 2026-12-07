@@ -83,7 +83,7 @@ export const Signup = props => {
     
 
     return (
-        <div className="row signup-text" style={{paddingTop: "170px", backgroundImage: `url(${Intro})`}}>
+        <div className="row signup-text kpd-access-page" style={{paddingTop: "170px", backgroundImage: `url(${Intro})`}}>
 
             {(!loggedIn)?
             

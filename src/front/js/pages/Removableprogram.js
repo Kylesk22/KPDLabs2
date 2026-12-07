@@ -13,7 +13,7 @@ export const RemovableProgram = props => {
             </Helmet>
 
             {/* Hero */}
-            <div style={{
+            <div className="kpd-linked-hero" style={{
                 ...styles.hero,
                 backgroundImage: `linear-gradient(to bottom, rgba(10,10,10,0.7) 0%, rgba(10,10,10,0.85) 100%), url(${Intro})`
             }}>

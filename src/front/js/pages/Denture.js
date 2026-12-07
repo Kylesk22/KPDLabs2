@@ -281,7 +281,8 @@ export const Denture = props => {
                         <h3 style={styles.prepTitle}>Setting the Case Up for Success</h3>
                     </div>
                     <div style={styles.prepRight}>
-                        <p style={styles.prepText}>Full arch physical impressions are required for denture cases. Custom tray impressions are strongly recommended for optimal border seal and tissue detail capture. Please include bite registration, existing denture (if duplicate or reline), and shade selection with any notes on tooth mold preference.</p>
+                        <p style={styles.prepText}>We prefer full-arch digital scans, but also accept physical impressions. Include a bite registration and your shade selection, with any tooth mold preference. For a duplicate, include the existing denture.</p>
+                        <p style={styles.prepText}><strong>Gum tissue photos (optional).</strong> For a custom tissue shade, include clear photos of the patient&#8217;s gums. We use them as a reference to hand-paint the denture base to reflect the natural tones of the surrounding tissue.</p>
                         <p style={styles.prepText}>Our team is happy to consult on complex cases before you submit — including immediate dentures, duplicate dentures, and implant-supported overdentures.</p>
                     </div>
                 </div>

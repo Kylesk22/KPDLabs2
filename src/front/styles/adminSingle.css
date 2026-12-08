@@ -41,4 +41,5 @@
         box-sizing: border-box; /* Include padding and border in the element's total width and height */
     }
 }
-  
+
+.kpd-staff-records{background:#fff7e8;border:1px solid #d9c7a8;border-radius:6px;color:#282018;padding:9px 11px;margin:0 0 12px;text-align:left}

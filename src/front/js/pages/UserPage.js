@@ -1,14 +1,14 @@
 import { useFormLeave } from "../component/FormLeaveGuard";
 import { AuthContext } from "../component/AuthProvider";
 import React, { useState, useEffect, useContext, useRef } from "react";
-import { SideBar } from "../component/SideBar";
 import { CreateOrder } from "../component/CreateOrder";
 import { UserCases } from "../component/UserCases";
 import { Link, Navigate } from "react-router-dom";
 import { SingleOrder } from "../component/SingleOrder";
 import { ContactUs } from "../component/ContactUs";
 import { UpdateAccountInfo } from "../component/UpdateAccountInfo";
-import AboutBKG from "../../img/testi-bg.jpg"
+import Logo from "../../img/kpd_logo_final.png";
+import "../../styles/kpd-client-portal.css";
 
 
 
@@ -36,7 +36,7 @@ export const UserPage = props => {
     let id = sessionStorage.getItem("id");
     const url = process.env.BACKEND_URL
 
-    const { logout, account } = useContext(AuthContext);
+    const { logout, account, signOut } = useContext(AuthContext);
     const [loadError, setLoadError] = useState("");
     const [accountLoaded, setAccountLoaded] = useState(false);
     const preparing = useRef(false);
@@ -121,66 +121,44 @@ export const UserPage = props => {
 
 
     
-    return(
-        <div >
-            {loadError && <div role="alert">{loadError} <button onClick={() => accountLoaded ? generateCase() : loadAccount()}>Retry</button></div>}
-            {(sessionStorage.getItem("id"))?
-            <div style={{backgroundImage: `url(${AboutBKG})`}}>
-            <div className="row" style={{paddingTop: "150px"}}>
-                <div className="col-12 user-header" style={{minHeight: "157px"}}>
-                    <h3 style={{paddingTop: "50px"}}>
-                        Welcome {selectedDoctor ? `Dr. ${selectedDoctor.fname} ${selectedDoctor.lname}` : `Dr. ${firstNameLower} ${lastName}`}
-                        {doctors.length > 1 && (
-                            <span
-                                onClick={() => formLeave.leave(() => setSelectedDoctor(null))}
-                                style={{fontSize: '0.85rem', marginLeft: '15px', cursor: 'pointer', color: '#137ea7'}}
-                            >
-                                Switch Doctor
-                            </span>
-                        )}
-                    </h3>
+    const nav = [["home","Cases"],["create","Create a case"],["updateAccountInfo","Practice account"],["contactUs","Contact"]];
+    const selectDoctor = doctors.length > 1 && !selectedDoctor;
+    const titles = { home: "Your cases", create: "Create a case", singleCase: "Case details", updateAccountInfo: "Account settings", contactUs: "Contact the lab" };
+    const summaries = { home: "Find a case, check its status, or send new work to the lab.", singleCase: "Review the prescription and case notes.", updateAccountInfo: "Manage the practice address and submitting doctors.", contactUs: "Get help from the lab." };
+    const doctor = selectedDoctor ? `Dr. ${selectedDoctor.fname} ${selectedDoctor.lname}` : firstNameLower ? `Dr. ${firstNameLower} ${lastName}` : "";
+    if (!sessionStorage.getItem("id")) return <Navigate to="/" />;
+    return (
+        <main className="kpd-client-portal">
+            <header className="kpd-portal-nav">
+                <div className="kpd-portal-width kpd-portal-nav-inner">
+                    <button className="kpd-portal-brand" onClick={() => getPage("home")}><img src={Logo} alt="KPD Dental Laboratories"/><span>Client portal</span></button>
+                    <nav aria-label="Client portal">
+                        {nav.map(([key,label]) => <button key={key} type="button" aria-current={page === key || (key === "home" && page === "singleCase") ? "page" : undefined} onClick={() => getPage(key)}>{label}</button>)}
+                    </nav>
+                    <button className="kpd-portal-logout" type="button" onClick={() => formLeave.leave(signOut)}>Log out</button>
                 </div>
-            </div>
-            
-            {(doctors.length > 1 && !selectedDoctor) ? (
-                <div className="row justify-content-center" style={{paddingTop: "100px"}}>
-                    <div className="col-md-4 text-center">
-                        <h3>Select Doctor</h3>
-                        {doctors.map((doctor, index) => (
-                            <button
-                                key={index}
-                                className="btn btn-primary d-block w-100 mb-3"
-                                onClick={() => setSelectedDoctor(doctor)}
-                            >
-                                Dr. {doctor.fname} {doctor.lname}
-                            </button>
-                        ))}
+            </header>
+            <section className="kpd-portal-hero" aria-labelledby="portal-heading">
+                <div className="kpd-portal-width kpd-portal-hero-inner">
+                    <div><p className="kpd-portal-kicker">Practice dashboard{doctor ? `  /  ${doctor}` : ""}</p><h1 id="portal-heading">{selectDoctor ? "Choose a doctor" : titles[page]}</h1>
+                    <p>{selectDoctor ? "Use the doctor associated with the work you’re sending." : summaries[page]}</p></div>
+                    <div className="kpd-portal-actions">
+                        {doctors.length > 1 && selectedDoctor && <button className="kpd-portal-back" onClick={() => formLeave.leave(() => setSelectedDoctor(null))}>Switch doctor</button>}
+                        {!selectDoctor && page === "home" && <button className="kpd-portal-primary" onClick={() => getPage("create")}>＋ Create a case</button>}
+                        {!selectDoctor && page !== "home" && <button className="kpd-portal-back" onClick={() => getPage("home")}>← Back to cases</button>}
                     </div>
                 </div>
-            ) : (
-
-            <div  style={{paddingBottom: "500px"}}>
-                <SideBar page={page} handleGetPage={getPage} getAllCases={getCaseInfo}/>
-
-                {(page === "home")?
-                <UserCases allCases= {cases} handleGetPage={getPage} page={page} setSingleCaseID  ={setSingleCaseID}  updateLogState={setLoggedIn} logouts={logout} />:
-                (page === "create")?
-                (caseId && accountLoaded ? <CreateOrder handleGetPage={getPage} practice={practice} getCase = {generateCase} caseId = {caseId} selectedDoctor={selectedDoctor} fname={firstNameLower} lname={lastName}/> : <p role="status">Preparing your case�</p>):
-                // (page === "userCases")?
-                // <UserCases allCases= {cases} handleGetPage={getPage} page={page} setSingleCaseID  ={setSingleCaseID}/>:
-                (page === "singleCase")?
-                <SingleOrder firstName={firstNameLower} lastName={lastName} license={license} address={address} singleCaseId = {singleCaseId} handleGetPage={getPage} page={page}/>:
-                (page === "updateAccountInfo")?
-                <UpdateAccountInfo firstName={firstNameLower} lastName ={lastName} address = {address} email={email} doctors={doctors}/>:
-                (page === "contactUs")?
-                <ContactUs/>:
-                ""
-                
-
-                }
-            </div>)}
-            </div>:<Navigate to= {`/`}> </Navigate>}
-        </div>
-            
-    )
-}
+            </section>
+            <div className={`kpd-portal-width kpd-portal-body kpd-portal-view-${page}`}>
+                {loadError && <div role="alert" className="kpd-portal-sheet">{loadError} <button onClick={() => accountLoaded ? generateCase() : loadAccount()}>Retry</button></div>}
+                {selectDoctor ? <section className="kpd-portal-sheet"><h2>Practice doctors</h2><div className="kpd-portal-actions">{doctors.map((d, index) => <button type="button" key={index} className="kpd-portal-primary" onClick={() => setSelectedDoctor(d)}>Dr. {d.fname} {d.lname}</button>)}</div></section>
+                : page === "home" ? <UserCases handleGetPage={getPage} setSingleCaseID={setSingleCaseID}/>
+                : page === "create" ? (caseId && accountLoaded ? <CreateOrder handleGetPage={getPage} practice={practice} getCase={generateCase} caseId={caseId} selectedDoctor={selectedDoctor} fname={firstNameLower} lname={lastName}/> : <p role="status">Preparing your case…</p>)
+                : page === "singleCase" ? <SingleOrder firstName={firstNameLower} lastName={lastName} license={license} address={address} singleCaseId={singleCaseId} handleGetPage={getPage} page={page}/>
+                : page === "updateAccountInfo" && accountLoaded ? <UpdateAccountInfo firstName={firstNameLower} lastName={lastName} address={address} email={email} doctors={doctors} onAddressSaved={setAddress}/>
+                : page === "contactUs" ? <ContactUs/>
+                : null}
+            </div>
+        </main>
+    );
+};

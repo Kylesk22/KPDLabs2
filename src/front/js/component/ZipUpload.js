@@ -1,10 +1,11 @@
 import React from "react";
 
-export const ZipUpload = ({ onUpload, uploading, lowConfidenceFields, scannerId, onClear }) => {
+export const ZipUpload = ({ onUpload, uploading, lowConfidenceFields, scannerId, onClear, error }) => {
     return (
         <div className="row form-group justify-content-center mt-3">
             <div className="text-center col-8 col-lg-4">
-                <label><h5>Upload Scanner Export <span style={{fontSize: '0.85rem', fontWeight: 'normal', color: '#555'}}>(iTero or 3Shape — auto-fills form)</span></h5></label>
+                <label><h5>Import scanner ZIP <span className="kpd-rx-required">Optional</span></h5></label>
+                <p className="kpd-rx-helper">Use an iTero or 3Shape ZIP to fill in case details. To attach scans without autofill, use Photos &amp; scans below.</p>
                 <br />
                 <input
                     type="file"
@@ -17,8 +18,9 @@ export const ZipUpload = ({ onUpload, uploading, lowConfidenceFields, scannerId,
                     className="btn btn-secondary"
                     onClick={(e) => { e.preventDefault(); document.getElementById('zipUpload').click() }}
                 >
-                    Select Scanner Zip
+                    Choose scanner ZIP
                 </button>
+                {error && <p className="kpd-rx-error" role="alert">{error}</p>}
                 {uploading && <p style={{ color: '#555', marginTop: '8px' }}>Reading prescription...</p>}
                 {lowConfidenceFields.length > 0 && (
                     <div className="alert alert-warning mt-2" role="alert">

@@ -97,9 +97,9 @@ return(
 						<div className="mb-3">
 							<textarea name="form_message" className="form-control required info-box-outline" rows="7" placeholder="Enter Message" value={emailBody} onChange={(e)=>{setEmailBody(e.target.value)}} ></textarea>
 						</div>
-						<div className="mb-5">
+						<p className="kpd-email-note">This opens a draft in your email app. For patient records, use the case itself, not email.</p><div className="mb-5">
 							<input name="form_botcheck" className="form-control" type="hidden" value="" />
-							<button type="submit" className="theme-btn btn-style-one" data-loading-text="Please wait..." style={{border: "black 1px solid"}}><span className="btn-title">Send message</span></button>
+							<button type="submit" className="theme-btn btn-style-one" data-loading-text="Please wait..." style={{border: "black 1px solid"}}><span className="btn-title">Open email draft</span></button>
 							<button type="reset" className="theme-btn btn-style-one bg-theme-color5" style={{border: "black 1px solid"}}><span className="btn-title">Reset</span></button>
 						</div>
 					</form>

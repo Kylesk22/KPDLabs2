@@ -108,6 +108,7 @@ class Case(db.Model):
     log = db.Column(db.String(2000), nullable=True)
     case_scans = db.relationship('Scans', backref='case')
     scanner_id = db.Column(db.String(50), nullable=True)
+    records_method = db.Column(db.String(24), nullable=True)
     tooth_designations = db.Column(db.String(1000), nullable=True)
 
     def add_log(self, log_entry):
@@ -151,6 +152,7 @@ class Case(db.Model):
             "log": self.get_logs(),
             "case scans":[scan.serialize() for scan in self.case_scans],
             "scanner_id": self.scanner_id,
+            "records_method": self.records_method,
             "tooth_designations": json.loads(self.tooth_designations) if self.tooth_designations else {},
 
             # "scans": self.scans,

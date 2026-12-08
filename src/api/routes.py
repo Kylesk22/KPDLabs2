@@ -708,6 +708,9 @@ def new_case(id):
             doctor_name = request.json.get("doctor_name", None)
             scanner_id = request.json.get("scanner_id", None)
             tooth_designations = request.json.get("tooth_designations", None)
+            records_method = request.json.get("records_method")
+            if records_method not in (None, "", "digital_separate", "physical", "both", "to_follow"):
+                return jsonify({"message": "Invalid records method."}), 400
 
             # if (request.json.get("logNote", None)):
             #     update_case.add_log(f"{}: {request.json.get('logNote', None)}")
@@ -729,6 +732,7 @@ def new_case(id):
             update_case.finish = finish
             update_case.model3D = model3D
             update_case.scanner_id = scanner_id
+            update_case.records_method = records_method or None
             update_case.tooth_designations = json.dumps(tooth_designations) if tooth_designations else None
             if doctor_name is not None:
                 update_case.doctor_name = doctor_name

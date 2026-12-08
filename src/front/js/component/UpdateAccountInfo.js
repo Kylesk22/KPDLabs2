@@ -10,7 +10,7 @@ export const UpdateAccountInfo = props => {
     const [firstName, setFirstName] = useState("")
     const [lastName, setLastName] = useState("")
     const [password, setPassword] = useState("")
-    const [backendAdd, setBackendAdd] = useState(props.address.split(","))
+    const [backendAdd, setBackendAdd] = useState(String(props.address ?? "").split(",").map(part => part.trim()))
     const [streetAddress, setStreetAddress] = useState(backendAdd[0])
     const [city, setCity] = useState(backendAdd[1])
     const [stateSelect, setStateSelect] = useState(backendAdd[2])
@@ -48,7 +48,7 @@ export const UpdateAccountInfo = props => {
         
         e.preventDefault();
         newUser = {
-            "address": `${streetAddress} ${city}, ${stateSelect}, ${zip}`,
+            "address": [streetAddress, city, stateSelect, zip].map(part => String(part ?? "").trim()).join(", "),
         }
         const options = {
             method:"PUT",
@@ -64,6 +64,7 @@ export const UpdateAccountInfo = props => {
             if (res.ok) {
                 return res.json()
                 .then((data)=>{
+                    props.onAddressSaved?.(newUser.address);
                     alert(data.message)
                 })}
             
@@ -119,93 +120,28 @@ export const UpdateAccountInfo = props => {
             .catch(err => console.log(err))
     }
     
-    return(
-        <div className="row">
-            
-            <div className="lg-col-4 sm-col-8 text-center" >
-            
-                <form className="form container lg-col-4 update-box"  style={{borderRadius: "5%", maxWidth: "600px"}} onSubmit={submitHandler}>
-                <div className="form-group mx-3">
-                        <label htmlFor="streetAddress" className="form-label mt-4 " style={{textAlign: "center", color:"black"}} >Street Address</label>
-                        <input className="form-control" id="streetAddress" readOnly type="text" style={{borderRadius: "1rem", minHeight:"40px"}}  value={streetAddress} ></input>
-                        <button className="btn btn-primary mb-4 mx-auto" onClick={(e)=>{e.preventDefault();setEditStreet(true)}}>Edit</button>
-                        {(editStreet)?
-                            <input style={{backgroundColor: "white", border: "black 1px solid"}} type="text" required className="form-control" id="streetAddress" placeholder="StreetAddress" value={streetAddress} onChange={(e)=>setStreetAddress(e.target.value)} />
-                        :""}
-                    </div>
-                    <div className="form-group mx-3">
-                        <label htmlFor="city" className="form-label mt-4 " style={{textAlign: "center", color:"black"}}>City</label>
-                        <input className="form-control" id="city" readOnly type="text" style={{borderRadius: "1rem", minHeight:"40px"}}  value={city} ></input>
-                        <button className="btn btn-primary mb-4 mx-auto" onClick={(e)=>{e.preventDefault();setEditCity(true)}}>Edit</button>
-                        {(editCity)?
-                            <input type="text" style={{backgroundColor: "white", border: "black 1px solid"}} required className="form-control" id="city" placeholder="City" value={city} onChange={(e)=>setCity(e.target.value)}/>
-                        :""}
-                        
-                    </div>
-                    <div className="form-group mx-3">
-                        <label htmlFor="stateSelect" className="form-label mt-4" style={{color:"black"}}>State</label>
-                        <br></br>
-                        <input className="form-control" id="state" readOnly type="text" style={{borderRadius: "1rem", minHeight:"40px"}}  value={stateSelect} ></input>
-                        <button className="btn btn-primary mb-4 mx-auto" onClick={(e)=>{e.preventDefault();setEditState(true)}}>Edit</button>
-                        {(editState)?
-                            <SelectUSState id="stateSelect"  required className="form-control states" onChange={(e)=>{setStateSelect(e)}} value={stateSelect}>
-                            </SelectUSState>
-                        :""}
-                    </div>
-                    <div className="form-group mx-3">
-                        <label htmlFor="zip" className="form-label mt-4 " style={{textAlign: "center", color:"black"}}>Zip Code</label>
-                        <input className="form-control" id="city" readOnly type="text" style={{borderRadius: "1rem", minHeight:"40px"}}  value={zip} ></input>
-                        <button className="btn btn-primary mb-4 mx-auto" onClick={(e)=>{e.preventDefault(); setEditZip(true)}}>Edit</button>
-                        {(editZip)?
-                            <input type="text" style={{backgroundColor: "white", border: "black 1px solid"}} required className="form-control" id="zip" placeholder="Zip Code" value={zip} onChange={(e)=>setZip(e.target.value)}/>
-                        :""}
-                        </div>
-                    <div className="form-group mx-auto w-100 text-center mt-4" >
-                        <button className="btn btn-primary mb-4 mx-auto" type="submit" value="Submit">Submit
-                        </button>
-                    </div> 
-                </form>
+    const input = (label, name, value, setValue, opts = {}) => <label htmlFor={name}>{label}<input className="form-control" id={name} value={value ?? ""} onChange={e => setValue(e.target.value)} required {...opts}/></label>;
+    return <div className="kpd-portal-settings">
+        <form className="kpd-portal-sheet" onSubmit={submitHandler}>
+            <h2>Practice address</h2><p>Use the address your practice wants the lab to keep on file.</p>
+            <div className="kpd-portal-fields">
+                {input("Street address","practice-street",streetAddress,setStreetAddress)}
+                {input("City","practice-city",city,setCity)}
+                {input("State","practice-state",stateSelect,setStateSelect,{ maxLength:2, pattern:"[A-Za-z]{2}" })}
+                {input("ZIP code","practice-zip",zip,setZip,{ maxLength:10, autoComplete:"postal-code" })}
             </div>
-
-
-
-            <div className="form container lg-col-4 update-box mt-4" style={{borderRadius: "5%", maxWidth: "600px"}}>
-                <h5 className="text-center mt-3">Manage Doctors</h5>
-                
-                {doctors.map((doctor, index) => (
-                    <div key={index} className="d-flex justify-content-between align-items-center mx-3 mb-2">
-                        <span>Dr. {doctor.fname} {doctor.lname}</span>
-                        <button 
-                            className="btn btn-sm btn-danger"
-                            onClick={() => removeDoctor(index)}
-                        >
-                            Remove
-                        </button>
-                    </div>
-                ))}
-
-                <div className="form-group mx-3 mt-3">
-                    <label style={{color: "black"}}>Add Doctor</label>
-                    <input
-                        type="text"
-                        className="form-control mb-2"
-                        placeholder="First Name"
-                        value={newDoctorFname}
-                        onChange={(e) => setNewDoctorFname(e.target.value)}
-                    />
-                    <input
-                        type="text"
-                        className="form-control mb-2"
-                        placeholder="Last Name"
-                        value={newDoctorLname}
-                        onChange={(e) => setNewDoctorLname(e.target.value)}
-                    />
-                    <button className="btn btn-primary w-100 mb-3" onClick={addDoctor}>
-                        Add Doctor
-                    </button>
+            <button type="submit" className="btn btn-primary">Save address</button>
+        </form>
+        <section className="kpd-portal-sheet" aria-labelledby="portal-doctors">
+            <h2 id="portal-doctors">Manage doctors</h2><p>Keep the list of doctors who submit cases for this practice up to date.</p>
+            <ul className="kpd-portal-doctors">{doctors.map((doctor, index) => <li key={index}><span>Dr. {doctor.fname} {doctor.lname}</span><button type="button" className="kpd-portal-remove" onClick={() => removeDoctor(index)} aria-label={`Remove Dr. ${doctor.fname} ${doctor.lname}`}>Remove</button></li>)}</ul>
+            <form onSubmit={e=>{e.preventDefault();addDoctor();}}>
+                <div className="kpd-portal-fields">
+                    {input("Doctor first name","doctor-first",newDoctorFname,setNewDoctorFname)}
+                    {input("Doctor last name","doctor-last",newDoctorLname,setNewDoctorLname)}
                 </div>
-            </div>
-
-            
-        </div>
-    )}
+                <button type="submit" className="btn btn-primary">Add doctor</button>
+            </form>
+        </section>
+    </div>;
+};

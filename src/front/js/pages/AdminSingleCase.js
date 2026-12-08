@@ -1,3 +1,4 @@
+import { recordsSummary } from "../component/caseRecords";
 import { AuthContext } from "../component/AuthProvider";
 import React, { useEffect, useState, useRef, useContext } from "react";
 import { useParams } from 'react-router-dom';
@@ -38,6 +39,7 @@ export const AdminSingleCase = props => {
     const [bridge, setBridge] = useState('false')
     const[bridgeTooth, setBridgeTooth] = useState([])
     const [note, setNote] = useState("")
+    const [caseRecords, setCaseRecords] = useState("");
     const [type, setType] = useState("")
     const [caseStatus, setCaseStatus] = useState("")
     const [shipping, setShipping] = useState("")
@@ -550,6 +552,7 @@ export const AdminSingleCase = props => {
                 setProduct(patientData.product);
                 setFinish(patientData.finish);
                 setNote(patientData.notes);
+                setCaseRecords(recordsSummary(patientData.records_method, patientData["case scans"]));
                 setShade(patientData.shade);
                 setGumShade(patientData["gum shade"]);
                 setType(patientData.type);
@@ -1814,6 +1817,7 @@ export const AdminSingleCase = props => {
     
                 <div className="row form-group justify-content-center mt-3">
                     <div className="text-center col-8 col-lg-4 pt-3">
+                    {caseRecords && <p className="kpd-staff-records"><strong>Records:</strong> {caseRecords}</p>}
                     <label htmlFor="Notes" className="form-label" ><h5>Prescription Information</h5></label>
                     <textarea className="form-control" id="Notes" rows="7"  value={note} onChange={(e)=>setNote(e.target.value)}></textarea>
                

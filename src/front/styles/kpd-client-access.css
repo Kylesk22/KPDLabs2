@@ -1,0 +1,41 @@
+.kpd-client-access{--ink:#29251f;--muted:#61564a;--ochre:#74512c;--accent:#e1b984;background:#191c1c radial-gradient(ellipse at 20% 8%,#313832,transparent 62%);padding:clamp(24px,5vw,72px) 22px clamp(42px,7vw,100px);font:400 1rem/1.5 system-ui,sans-serif}
+.kpd-client-access *{box-sizing:border-box}
+.kpd-client-frame{width:min(100%,1040px);margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid #a6895d70;border-radius:12px;overflow:hidden;box-shadow:0 22px 80px #0004}
+.kpd-client-access--signup .kpd-client-frame{width:min(100%,1190px);grid-template-columns:minmax(0,.66fr) minmax(0,1fr)}
+.kpd-client-brand{display:flex;flex-direction:column;overflow:hidden;position:relative;isolation:isolate;min-height:460px;padding:clamp(23px,4vw,47px);background:radial-gradient(ellipse at 44% 42%,#4a5449 0,#232a25 47%,#191c1c 85%)}
+.kpd-client-brand::before{content:"";position:absolute;inset:-24% 12% 14% -32%;z-index:-1;pointer-events:none;background:conic-gradient(from 130deg at 44% 26%,transparent 0deg,#d7c5a019 22deg,transparent 60deg);filter:blur(12px)}
+.kpd-client-access .kpd-client-kicker{margin:0 0 16px;color:var(--ochre);font-size:.71rem;font-weight:750;letter-spacing:.15em;text-transform:uppercase}
+.kpd-client-brand .kpd-client-kicker{color:var(--accent)}
+.kpd-client-access .kpd-client-brand-title,.kpd-client-access h1{margin:0;color:var(--ink);font:400 clamp(2rem,3.6vw,3.2rem)/1.06 Georgia,serif;letter-spacing:-.045em;text-transform:none}
+.kpd-client-access .kpd-client-brand-title{color:#fff4e5;position:relative;z-index:1}
+.kpd-client-art{width:100%;flex:1;min-height:186px;display:grid;align-items:center;max-height:300px;margin:12px 0}
+.kpd-client-art img{display:block;width:100%;height:100%;min-height:0;max-height:270px;object-fit:contain}
+.kpd-client-access .kpd-client-brand-help{margin:auto 0 0;color:#ded2c3;font-size:.87rem}
+.kpd-client-brand-help a{color:#f6d5a9}
+.kpd-client-panel{min-width:0;padding:clamp(24px,4.2vw,52px);background:linear-gradient(140deg,#fff9ef,#f1e8db);color:var(--ink)}
+.kpd-client-access .kpd-client-description{margin:12px 0 24px;color:var(--muted)}
+.kpd-client-form{display:grid;gap:9px;color:var(--ink)}
+.kpd-client-form label{display:block;margin:0;color:var(--ink);font:650 .88rem/1.4 system-ui,sans-serif}
+.kpd-client-form :is(input,select){width:100%;min-width:0;min-height:46px;margin:0;padding:9px 12px;border:1px solid #9b8b78;border-radius:5px;background:#fffdf8;color:#29251f;font:400 1rem/1.35 system-ui,sans-serif}
+.kpd-client-form > input{margin-bottom:7px}
+.kpd-client-password{display:flex;min-width:0}
+.kpd-client-password input{border-radius:5px 0 0 5px}
+.kpd-client-password button{min-width:62px;border:1px solid #9b8b78;border-left:0;border-radius:0 5px 5px 0;background:#eee3d1;color:#44331e;font:650 .85rem system-ui,sans-serif;cursor:pointer}
+.kpd-client-access a{text-decoration:underline;text-underline-offset:.2em}
+.kpd-client-panel a{color:var(--ochre);font-weight:700}
+.kpd-client-recovery{justify-self:end;margin:1px 0 8px;font-size:.85rem}
+.kpd-client-primary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:49px;width:100%;padding:10px 16px;border:1px solid #2a382d;border-radius:5px;background:#2b392e;color:#fff7e9;font:700 .95rem/1.4 system-ui,sans-serif;cursor:pointer}
+.kpd-client-primary:hover{background:#3b4b3e;color:#fff7e9}
+.kpd-client-access :is(a,button,input,select):focus-visible{outline:2px solid #906432;outline-offset:3px;position:relative;z-index:2}
+.kpd-client-brand a:focus-visible{outline-color:#f6d5a9}
+.kpd-client-access .kpd-client-switch{margin:22px 0 0;padding-top:17px;border-top:1px solid #cbbba6;color:var(--muted);font-size:.91rem}
+.kpd-client-access .kpd-client-switch--top{margin:-10px 0 20px;padding:0;border:0}
+.kpd-client-register{gap:20px}
+.kpd-client-register fieldset{min-width:0;margin:0;padding:0 0 19px;border:0;border-bottom:1px solid #cbbba6}
+.kpd-client-register legend{float:none;width:auto;margin:0 0 10px;padding:0;color:var(--ink);font:400 1.35rem/1.25 Georgia,serif}
+.kpd-client-fields,.kpd-client-location{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+.kpd-client-field,.kpd-client-recovery-group{display:grid;gap:6px;min-width:0}
+.kpd-client-access .kpd-client-hint{margin:0 0 10px;color:var(--muted);font-size:.87rem}
+.kpd-client-recovery-group .kpd-client-field{margin-top:2px}
+@media(max-width:760px){.kpd-client-frame,.kpd-client-access--signup .kpd-client-frame{grid-template-columns:minmax(0,1fr);max-width:600px}.kpd-client-brand{min-height:0;padding:21px 24px}.kpd-client-brand .kpd-client-kicker{margin-bottom:8px}.kpd-client-access .kpd-client-brand-title{font-size:1.47rem}.kpd-client-art{display:none}.kpd-client-access .kpd-client-brand-help{margin-top:12px}.kpd-client-panel{padding:25px 24px 32px}}
+@media(max-width:420px){.kpd-client-access{padding-inline:12px}.kpd-client-fields{grid-template-columns:minmax(0,1fr)}.kpd-client-panel,.kpd-client-brand{padding-inline:19px}}

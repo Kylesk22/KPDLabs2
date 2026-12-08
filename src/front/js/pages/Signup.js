@@ -2,10 +2,8 @@ import React, { useContext, useState } from "react";
 import SelectUSState from 'react-select-us-states'
 
 import { Link, Navigate } from "react-router-dom";
-import Crowns from "../../img/pexels-cottonbro-studio-6502306.jpg"
 import { Context } from "../store/appContext";
-import Intro from "../../img/footer-flip.jpg"
-import "../../styles/home.css";
+import { ClientAccessShell } from "../component/ClientAccessShell";
 
 export const Signup = props => {
     const [firstName, setFirstName] = useState("")
@@ -82,106 +80,67 @@ export const Signup = props => {
 
     
 
-    return (
-        <div className="row signup-text kpd-access-page" style={{paddingTop: "170px", backgroundImage: `url(${Intro})`}}>
-
-            {(!loggedIn)?
-            
-            
-            <div className="lg-col-4 sm-col-8 text-center" >
-                <h2 style={{color: "white"}}>Signup</h2>
-            
-                <form className="form container lg-col-4" style={{borderRadius: "5%", maxWidth: "600px"}} onSubmit={submitHandler}>
-                    <div className="form-group mx-3">
-                        <label htmlFor="firstName" className="form-label mt-4" style={{textAlign: "center", color:"white"}} >First Name</label>
-                        <input type="text" required className="form-control" id="firstName" placeholder="First Name" value={firstName} onChange={(e)=>setFirstName(e.target.value)} />
-                    </div>
-                    <div className="form-group mx-3">
-                        <label htmlFor="lastName" className="form-label mt-4 " style={{textAlign: "center", color:"white"}} >Last Name</label>
-                        <input type="text" required className="form-control" id="lastName" placeholder="Last Name" value={lastName} onChange={(e)=>setLastName(e.target.value)} />
-                    </div>
-                    <div className="form-group mx-3">
-                        <label htmlFor="license" className="form-label mt-4 " style={{textAlign: "center", color:"white"}} >License Number</label>
-                        <input type="text" required className="form-control" id="license" placeholder="License Num" value={license} onChange={(e)=>setLicense(e.target.value)} />
-                    </div>
-                    <div className="form-group mx-3">
-                        <label htmlFor="streetAddress" className="form-label mt-4 " style={{textAlign: "center", color:"white"}} >Street Address</label>
-                        <input type="text" required className="form-control" id="streetAddress" placeholder="StreetAddress" value={streetAddress} onChange={(e)=>setStreetAddress(e.target.value)} />
-                    </div>
-                    <div className="form-group mx-3">
-                        <label htmlFor="city" className="form-label mt-4 " style={{textAlign: "center", color:"white"}}>City</label>
-                        <input type="text" required className="form-control" id="city" placeholder="City" value={city} onChange={(e)=>setCity(e.target.value)}/>
-                    </div>
-                    <div className="form-group mx-3">
-                        <label htmlFor="stateSelect" className="form-label mt-4" style={{color:"white"}}>State</label>
-                        <br></br>
-                        <SelectUSState id="stateSelect" required className="form-control" onChange={(e)=>{setStateSelect(e)}} value={stateSelect}>
-                        </SelectUSState>
-                    </div>
-                    <div className="form-group mx-3">
-                        <label htmlFor="zip" className="form-label mt-4 " style={{textAlign: "center", color:"white"}}>Zip Code</label>
-                        <input type="text" required className="form-control" id="zip" placeholder="Zip Code" value={zip} onChange={(e)=>setZip(e.target.value)}/>
-                    </div>
-                    <div className="form-group mx-3">
-                        <label htmlFor="userEmail" className="form-label mt-4 "  style={{color:"white"}}>Email address</label>
-                        <input  type="email" required className="form-control" id="userEmail" aria-describedby="emailHelp" placeholder="Enter email" value={email} onChange={(e)=>setEmail(e.target.value)}/>
-                        <small id="emailHelp" className="form-text text-muted"  style={{color:"white"}}>We'll never share your email with anyone else.</small>
-                    </div>
-                    <div className="form-group mx-3">
-                        <label htmlFor="userPassword" className="form-label mt-4"  style={{color:"white"}}>Password</label>
-                        <input type="password" required className="form-control" id="userPasswrod" placeholder="Password" value={password} onChange={(e)=>setPassword(e.target.value)}/> 
-                    </div>
-                    <div className="form-group mx-3">
-                        <label htmlFor="security1" className="form-label mt-4"  style={{color:"white"}}>Security Question 1</label>
-                        <select required className="form-select" id="security1"  aria-label="Security" onChange={(e)=>{setSecurity1(e.target.value)}}>   
-                            <option value="Please Select" >Please Select</option>
-                            <option value="What is the name of your first pet?" onClick={()=>setSecurity1("What is the name of your first pet?")}>What is the name of your first pet?</option>
-                            <option value="What is the city or town where you were born?" onClick={()=>setSecurity1("What is the city or town where you were born?")}>What is the city or town where you were born?</option>
-                            <option value="What is the name of your favorite childhood teacher?" onClick={()=>setSecurity1("What is the name of your favorite childhood teacher?")}>What is the name of your favorite childhood teacher?</option>
-                            <option value="What is the make and model of your first car?" onClick={()=>setSecurity1("What is the make and model of your first car?")}>What is the make and model of your first car?</option>
-                            <option value="What is the name of the street you grew up on?" onClick={()=>setSecurity1("What is the name of the street you grew up on?")}>What is the name of the street you grew up on?</option>
-                            <option value="What is your favorite book or movie?" onClick={()=>setSecurity1("What is your favorite book or movie?")}>What is your favorite book or movie?</option>
-                            <option value="What is your favorite food or restaurant?" onClick={()=>setSecurity1("What is your favorite food or restaurant?")}>What is your favorite food or restaurant?</option>
-                            <option value="What is the name of your maternal grandmother?" onClick={()=>setSecurity1("What is the name of your maternal grandmother?")}>What is the name of your maternal grandmother?</option>
-
-                        </select>
-                        <br></br>
-                        <input required type="text" className="form-control" id="security1" placeholder="Answer" value={security1Answer} onChange={(e)=>setSecurity1Answer(e.target.value)}/>
-                        <small id="passRecovery" className="form-text text-muted"  style={{color:"white"}}>Password Recovery</small> 
-                    </div>
-                    <div className="form-group mx-3">
-                        <label htmlFor="security2" className="form-label mt-4"  style={{color:"white"}}>Security Question 2</label>
-                        <select required className="form-select" id="security2" aria-label="Security" onChange={(e)=>{setSecurity2(e.target.value)}}>   
-                            <option value="Please Select" >Please Select</option>
-                            <option value="What is the name of your first pet?" onClick={()=>setSecurity2("What is the name of your first pet?")}>What is the name of your first pet?</option>
-                            <option value="What is the city or town where you were born?" onClick={()=>setSecurity2("What is the city or town where you were born?")}>What is the city or town where you were born?</option>
-                            <option value="What is the name of your favorite childhood teacher?" onClick={()=>setSecurity2("What is the name of your favorite childhood teacher?")}>What is the name of your favorite childhood teacher?</option>
-                            <option value="What is the make and model of your first car?" onClick={()=>setSecurity2("What is the make and model of your first car?")}>What is the make and model of your first car?</option>
-                            <option value="What is the name of the street you grew up on?" onClick={()=>setSecurity2("What is the name of the street you grew up on?")}>What is the name of the street you grew up on?</option>
-                            <option value="What is your favorite book or movie?" onClick={()=>setSecurity2("What is your favorite book or movie?")}>What is your favorite book or movie?</option>
-                            <option value="What is your favorite food or restaurant?" onClick={()=>setSecurity2("What is your favorite food or restaurant?")}>What is your favorite food or restaurant?</option>
-                            <option value="What is the name of your maternal grandmother?" onClick={()=>setSecurity2("What is the name of your maternal grandmother?")}>What is the name of your maternal grandmother?</option>
-
-                        </select>
-                        <br></br>
-                        <input required type="text" className="form-control" id="security2" placeholder="Answer" value={security2Answer} onChange={(e)=>setSecurity2Answer(e.target.value)}/> 
-                        <small id="passRecovery" className="form-text text-muted"  style={{color:"white"}}>Password Recovery</small> 
-                    </div>
-                    <br/>
-
-                    
-                    
-
-
-                    <div className="form-group mx-auto w-100 text-center" >
-                        <button className="btn btn-primary mb-4 mx-auto" type="submit" value="Submit">Submit
-                        </button>
-                    </div> 
-                </form>
-                {/* <button onClick={()=>console.log(security1, security2)}>TEST</button> */}
-            </div>: 
-            <Navigate to= {`/account/${sessionStorage.getItem("id")}`}> </Navigate>
-            }
+    if (loggedIn) return <Navigate to={`/account/${sessionStorage.getItem("id")}`} />;
+    const questions = [
+        "What is the name of your first pet?", "What is the city or town where you were born?",
+        "What is the name of your favorite childhood teacher?", "What is the make and model of your first car?",
+        "What is the name of the street you grew up on?", "What is your favorite book or movie?",
+        "What is your favorite food or restaurant?", "What is the name of your maternal grandmother?"
+    ];
+    const field = (id, label, value, setter, autoComplete, type = "text") => (
+        <div className="kpd-client-field">
+            <label htmlFor={id}>{label}</label>
+            <input id={id} type={type} value={value} onChange={(e) => setter(e.target.value)} autoComplete={autoComplete} required />
         </div>
-    )
-}
+    );
+    const recovery = (n, question, setQuestion, answer, setAnswer) => (
+        <div className="kpd-client-recovery-group">
+            <label htmlFor={`security${n}`}>Security question {n}</label>
+            <select id={`security${n}`} value={question} onChange={(e) => setQuestion(e.target.value)} required>
+                <option value="">Choose a question</option>
+                {questions.map((q) => <option key={q} value={q}>{q}</option>)}
+            </select>
+            {field(`security${n}Answer`, `Answer ${n}`, answer, setAnswer, "off")}
+        </div>
+    );
+    return (
+        <ClientAccessShell signup title="Create an account" description="Set up your dental practice’s access to the KPD client portal.">
+            <p className="kpd-client-switch kpd-client-switch--top">Already a KPD client? <Link to="/login">Log in</Link></p>
+            <form className="kpd-client-form kpd-client-register" onSubmit={submitHandler}>
+                <fieldset>
+                    <legend>Practice details</legend>
+                    <div className="kpd-client-fields">
+                        {field("firstName", "First name", firstName, setFirstName, "given-name")}
+                        {field("lastName", "Last name", lastName, setLastName, "family-name")}
+                        {field("license", "License number", license, setLicense)}
+                        {field("streetAddress", "Street address", streetAddress, setStreetAddress, "street-address")}
+                        {field("city", "City", city, setCity, "address-level2")}
+                        <div className="kpd-client-location">
+                            <div className="kpd-client-field">
+                                <label htmlFor="stateSelect">State</label>
+                                <SelectUSState id="stateSelect" className="kpd-client-state" required value={stateSelect} onChange={(value) => setStateSelect(value)} />
+                            </div>
+                            {field("zip", "ZIP code", zip, setZip, "postal-code")}
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>Sign-in details</legend>
+                    <div className="kpd-client-fields">
+                        {field("userEmail", "Email address", email, setEmail, "email", "email")}
+                        {field("userPassword", "Password", password, setPassword, "new-password", "password")}
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>Account recovery</legend>
+                    <p className="kpd-client-hint">Choose two security questions to help recover your account.</p>
+                    <div className="kpd-client-fields">
+                        {recovery(1, security1, setSecurity1, security1Answer, setSecurity1Answer)}
+                        {recovery(2, security2, setSecurity2, security2Answer, setSecurity2Answer)}
+                    </div>
+                </fieldset>
+                <button className="kpd-client-primary" type="submit">Create an account <span aria-hidden="true">→</span></button>
+            </form>
+        </ClientAccessShell>
+    );
+};

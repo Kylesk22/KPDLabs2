@@ -1,11 +1,6 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useState } from "react";
 import { Link, Navigate } from "react-router-dom";
-import { Signup } from "../pages/Signup";
-
-import Intro from "../../img/footer-flip.jpg"
-
-
-
+import { ClientAccessShell } from "./ClientAccessShell";
 
 export const Login = props => {
     const [loggedIn, setLoggedIn] = useState(props.logState);
@@ -68,58 +63,23 @@ export const Login = props => {
     }
 
 
-    return(
-        <div className="">
-            {(!loggedIn)? 
-            <div className="kpd-access-page" style={{paddingTop: "200px", textAlign: "center", justifyContent: "center", backgroundImage: `url(${Intro})`}}>
-            <h2 style={{color: "white"}}>Login</h2> 
-            <div className="form container form container-fluid" onSubmit={submitHandler} style={{width: "300px"}}>
-                <div className="form-group">
-                <label htmlFor="userEmail" className="form-label mt-4 " style={{color: "white"}}>Email address</label>
-                        <input  type="email" className="form-control" id="userEmail" aria-describedby="emailHelp" placeholder="Enter email" value={email} onChange={(e)=>setEmail(e.target.value)}/>
-                        <small id="emailHelp" className="form-text text-muted">abc@abc.com.</small>
+    if (loggedIn) return <Navigate to={`/account/${sessionStorage.getItem("id")}`} />;
+    return (
+        <ClientAccessShell title="Welcome back" description="Log in to send a case or check its progress.">
+            <form className="kpd-client-form" onSubmit={submitHandler}>
+                <label htmlFor="userEmail">Email address</label>
+                <input id="userEmail" type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} />
+                <label htmlFor="userPassword">Password</label>
+                <div className="kpd-client-password">
+                    <input id="userPassword" type={showPassword ? "text" : "password"} autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
+                    <button type="button" aria-controls="userPassword" onClick={() => setShowPassword(!showPassword)}>
+                        {showPassword ? "Hide" : "Show"}
+                    </button>
                 </div>
-
-                <div className="form-group">
-                    <label htmlFor="userPassword" className="form-label mt-4" style={{color: "white"}}>Password</label>
-                     <div className="input-group">
-                                <input 
-                                    type={showPassword ? 'text' : 'password'} 
-                                    className="form-control" 
-                                    id="userPassword" 
-                                    placeholder="Password" 
-                                    value={password} 
-                                    onChange={(e) => setPassword(e.target.value)} 
-                                />
-                                <div className="input-group-append">
-                                    <button 
-                                        type="button" 
-                                        className="btn btn-outline-secondary" 
-                                        onClick={() => setShowPassword(!showPassword)}
-                                    >
-                                        {showPassword ? 'Hide' : 'Show'}
-                                    </button>
-                                </div>
-                            </div>
-                    <Link to="/forgot">
-                        <span style={{color: "white"}}>Forgot Password?</span>
-                        
-                    </Link>
-                </div>
-                {/* <Link to="/signup">
-                    <button className="btn btn-primary">Signup</button>
-                </Link>  */}
-                <br></br>
-                <div className="form-group mx-auto w-100 text-center" >
-                        <button className="btn btn-primary mb-4 mx-auto" type="button" value="Submit" onClick={submitHandler}>Submit
-                        </button>
-                    </div>
-                
-            </div>
-            </div>
-            
-            : <Navigate to= {`/account/${sessionStorage.getItem("id")}`}> </Navigate>}
-        
-        </div>
-    )
-}
+                <Link className="kpd-client-recovery" to="/forgot">Forgot password?</Link>
+                <button className="kpd-client-primary" type="submit">Log in <span aria-hidden="true">→</span></button>
+            </form>
+            <p className="kpd-client-switch">New to KPD? <Link to="/signup">Create an account</Link></p>
+        </ClientAccessShell>
+    );
+};

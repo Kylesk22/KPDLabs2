@@ -8,3 +8,31 @@
  .kpd-partial-copy,.kpd-partial-visual{min-width:0!important;flex-basis:100%!important}
  .kpd-partial-gallery{padding:12px}
 }
+
+.kpd-partial-page .kpd-partial-custom-shade {
+    max-width: 560px;
+    margin: -20px 0 28px;
+    padding: 16px 18px;
+    color: #222429 !important;
+    background: #fffaf1;
+    border-left: 3px solid #b17b22;
+    border-radius: 0 6px 6px 0;
+    font: 400 16px/1.55 Arial, sans-serif;
+}
+.kpd-partial-page .kpd-partial-custom-shade strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #222429 !important;
+    font-weight: 700;
+}
+@media print {
+    .kpd-partial-page .kpd-partial-custom-shade,
+    .kpd-partial-page .kpd-partial-custom-shade strong {
+        color: #000 !important;
+        background: #fff !important;
+    }
+    .kpd-partial-page .kpd-partial-custom-shade {
+        border-color: #222429;
+        break-inside: avoid;
+    }
+}

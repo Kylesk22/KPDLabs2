@@ -17,8 +17,8 @@ export const Partial = props => {
     return (
         <div className="kpd-partial-page" style={styles.page}>
             <Helmet>
-                <title>Flexible PMMA with Gingival Composite | KPD Premier Partial</title>
-                <meta name="description" content="KPD Premier Partial: Flexible PMMA with Gingival Composite. A 100% clear flexible PMMA base with Pink or Meharry composite, available as unilateral or bilateral partials." />
+                <title>Flexible Partial Denture Lab for Florida Practices | KPD Labs</title>
+                <meta name="description" content="Flexible partial dentures for Florida dental practices. KPD offers unilateral and bilateral partials with a clear PMMA base and Pink or Meharry gingival composite." />
                 <link rel="canonical" href="https://kpdlabs.com/partial" />
             </Helmet>
             {/* Hero */}
@@ -31,6 +31,7 @@ export const Partial = props => {
                     <h1 style={styles.heroTitle}>{PARTIAL_NAME}</h1>
                     <p className="kpd-partial-material">{PARTIAL_MATERIAL}</p>
                     <div style={styles.heroRule}/>
+                    <p style={styles.heroIntro}>Flexible partial dentures for Florida dental practices.</p>
                     <p style={styles.heroBreadcrumb}><a href="/" style={styles.breadcrumbLink}>Home</a> <span style={styles.breadcrumbSep}>›</span> Products <span style={styles.breadcrumbSep}>›</span> Partial</p>
                 </div>
             </div>
@@ -59,7 +60,10 @@ export const Partial = props => {
                                 <span style={styles.compareText}>Pink or Meharry gingival composite, included with either final partial option.</span>
                             </div>
                         </div>
-                        <a href="/signup" style={styles.ctaBtn}>Send Us a Case →</a>
+                        <div style={styles.caseActions}>
+                            <a href="/signup" style={styles.ctaBtn}>Send Us a Case →</a>
+                            <a href="/removable-program" style={styles.programLink}>Explore the Removable Program</a>
+                        </div>
                     </div>
                     <div className="kpd-partial-visual" style={styles.overviewRight}>
                         <figure className="kpd-partial-gallery">
@@ -71,7 +75,7 @@ export const Partial = props => {
                                 { label: "Indications", value: "Unilateral & Bilateral Removable Partials" },
                                 { label: "Base Material", value: "100% Clear Flexible PMMA" },
                                 { label: "Gingival Composite", value: "Pink or Meharry" },
-                                { label: "Scan Requirement", value: "Full Arch + 15mm Gingiva" },
+                                { label: "Records Accepted", value: "Full-arch digital scan or physical impressions" },
                             ].map((spec, i) => (
                                 <div key={i} style={styles.specRow}>
                                     <span style={styles.specLabel}>{spec.label}</span>
@@ -88,8 +92,9 @@ export const Partial = props => {
             <div className="kpd-partial-shades" style={styles.shadeSection}>
                 <div style={styles.shadeInner}>
                     <p style={styles.eyebrowLight}>Gingival Composite</p>
-                    <h2 style={styles.shadeSectionTitle}>One Clear Base. Two Composite Shades.</h2>
+                    <h2 style={styles.shadeSectionTitle}>One Clear Base. Two Standard Composite Shades.</h2>
                     <p style={styles.shadeSectionSub}>Both options use 100% clear flexible PMMA. Select Pink or Meharry gingival composite when you place your order. Color swatches are illustrative; the photographs show Pink composite.</p>
+                    <p id="partial-custom-shade" className="kpd-partial-custom-shade"><strong>Custom gingival shade:</strong> Include clear photos of the patient's gum tissue with your case in the client portal. Our technicians can use them as a reference to customize the composite shade.</p>
                     <div style={styles.shadeGrid}>
                         {shades.map((spec, i) => (
                             <button
@@ -122,7 +127,7 @@ export const Partial = props => {
             {/* CTA Banner */}
             <div style={styles.ctaBanner}>
                 <h2 style={styles.ctaBannerTitle}>Ready to Send a Partial Case?</h2>
-                <p style={styles.ctaBannerSub}>Full arch intraoral scan or physical impressions. Dentition + 15mm of gingival tissue captured throughout the arch on both buccal and lingual aspects.</p>
+                <p style={styles.ctaBannerSub}>Send a full-arch digital scan or physical impressions. Include the dentition and 15 mm of gingival tissue throughout the arch on both the buccal and lingual sides.</p>
                 <a href="/signup" style={styles.ctaBannerBtn}>Get Started →</a>
             </div>
         </div>
@@ -143,6 +148,9 @@ const styles = {
     heroEyebrow: { fontSize: "10px", letterSpacing: "4px", textTransform: "uppercase", color: gold, fontFamily: "'Arial', sans-serif", fontWeight: "600", marginBottom: "20px" },
     heroTitle: { fontSize: "clamp(40px, 6vw, 80px)", fontWeight: "400", color: white, lineHeight: "1.05", marginBottom: "24px", letterSpacing: "-1px" },
     heroRule: { width: "60px", height: "2px", backgroundColor: gold, margin: "0 auto 24px" },
+    heroIntro: { color: "#f1e7d7", fontFamily: "'Arial', sans-serif", fontSize: "clamp(15px, 2vw, 18px)", lineHeight: 1.5, margin: "0 auto 18px" },
+    caseActions: { display: "flex", alignItems: "center", flexWrap: "wrap", gap: "12px 20px" },
+    programLink: { color: "#875400", fontFamily: "'Arial', sans-serif", fontSize: "14px", textDecoration: "underline", textUnderlineOffset: "3px" },
     heroBreadcrumb: { fontSize: "13px", color: "rgba(255,255,255,0.55)", fontFamily: "'Arial', sans-serif" },
     breadcrumbLink: { color: "rgba(255,255,255,0.55)", textDecoration: "none" },
     breadcrumbSep: { margin: "0 8px", color: gold },
@@ -182,6 +190,6 @@ const styles = {
 
     ctaBanner: { backgroundColor: dark, borderTop: `3px solid ${gold}`, padding: "80px 60px", textAlign: "center" },
     ctaBannerTitle: { fontSize: "clamp(28px, 4vw, 44px)", fontWeight: "400", color: white, marginBottom: "16px", letterSpacing: "-0.5px" },
-    ctaBannerSub: { fontSize: "14px", color: "rgba(255,255,255,0.55)", fontFamily: "'Arial', sans-serif", marginBottom: "40px", maxWidth: "600px", margin: "0 auto 40px", lineHeight: "1.8" },
+    ctaBannerSub: { fontSize: "14px", color: "#e6ddd1", fontFamily: "'Arial', sans-serif", marginBottom: "40px", maxWidth: "600px", margin: "0 auto 40px", lineHeight: "1.8" },
     ctaBannerBtn: { display: "inline-block", padding: "16px 48px", backgroundColor: gold, color: dark, textDecoration: "none", fontSize: "12px", letterSpacing: "2px", textTransform: "uppercase", fontFamily: "'Arial', sans-serif", fontWeight: "700" },
 };

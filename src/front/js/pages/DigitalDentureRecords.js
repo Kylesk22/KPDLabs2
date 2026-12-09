@@ -4,8 +4,8 @@ import DenturePhoto from "!!file-loader?name=[name].[ext]!../../img/kpd-premier-
 
 export function DigitalDentureRecords() {
     return <JournalArticle index={3} caseGuide>
-        <p>Sending a full denture case? Tell the lab what you’re making, what records you’re sending, and what you want us to preserve or change. For the KPD Premier Denture, we prefer full-arch digital scans, but physical impressions are welcome. Include the bite registration and tooth shade with either route.</p>
-        <h2>Digital denture records: the checklist</h2>
+        <p>For a KPD Premier Denture, send full-arch digital scans (preferred) or physical impressions, a bite registration, and your tooth shade. Include your tooth mold preference if you have one. For a duplicate, include the existing denture.</p>
+        <h2>What KPD needs</h2>
         <ul>
             <li><strong>Prescription:</strong> Specify the arch and whether this is a new denture or a duplicate. Note the tooth shade, any tooth mold preference, and what matters most for the setup or appearance.</li>
             <li><strong>Full-arch records:</strong> Send digital scans for the case, or let us know you’re mailing impressions. If the scans are coming separately, note how they’re coming so we know where to look.</li>
@@ -13,6 +13,8 @@ export function DigitalDentureRecords() {
             <li><strong>Existing denture for a duplicate:</strong> Include the existing denture and tell us what to keep or change. For example, note whether you want to retain the existing tooth setup but change the shade.</li>
             <li><strong>Gum tissue photos (optional):</strong> If you want a custom tissue shade, include clear photos through the case portal and tell us what you’d like matched.</li>
         </ul>
+        <h2>Example case note</h2>
+        <blockquote>Upper duplicate. Keep the existing tooth setup, change the shade to A2, and use the attached gum tissue photos as a reference.</blockquote>
         <figure className="kpd-journal-image">
             <img src={DenturePhoto} alt="KPD Premier Denture with a hand-characterized pink base" loading="lazy" decoding="async"/>
             <figcaption>KPD Premier Denture. Our technicians can hand-paint the milled base using gum tissue photos as a shade reference.</figcaption>

@@ -19,7 +19,6 @@ export function JournalArticle({ index, caseGuide, children }) {
         <div className="kpd-info-band kpd-info-ivory">
             <div className="kpd-info-shell kpd-info-reading">
                 <a className="kpd-info-link" href="/blogs">← All articles</a>
-                {post.date && <time dateTime={post.date}>{post.dateLabel}</time>}
                 <article>{children}</article>
                 {caseGuide && <div className="kpd-journal-cta"><a className="kpd-info-button" href="/signup" onClick={() => trackCaseClick("signup")}>Send us a case</a><a className="kpd-info-link" href="/login" onClick={() => trackCaseClick("login")}>Already a client? Log in</a></div>}
                 <a className="kpd-info-link" href="/resources">Explore practice resources →</a>

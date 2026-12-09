@@ -13,7 +13,6 @@ export function Blogs() {
                     {[journal[3], ...journal.slice(0, 3)].map(post => <a key={post.href} className="kpd-info-card" href={post.href}>
                         <span className="kpd-info-tag">{post.category}</span>
                         <h3>{post.title}</h3><p>{post.summary}</p>
-                        {post.date && <time dateTime={post.date}>{post.dateLabel}</time>}
                         <span className="kpd-info-link">Read article →</span>
                     </a>)}
                 </div>

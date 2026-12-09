@@ -65,3 +65,11 @@
 @media (max-width: 620px) {
     .kpd-linked-hero--legacy + .terms-section { padding-inline: 22px !important; }
 }
+
+/* Crown & Bridge: keyboard focus for restoration options. */
+.kpd-crown-page .kpd-crown-choice:focus-visible {
+    outline: 2px solid #875400;
+    outline-offset: 3px;
+    position: relative;
+    z-index: 1;
+}

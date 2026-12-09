@@ -683,7 +683,7 @@ const products = [
         name: "Full Contour Zirconia",
         tag: "POSTERIOR EXCELLENCE",
         finish: "Stain & Glaze",
-        description: "Precision-milled from high-strength zirconia, our Full Contour crown delivers exceptional durability and a polished hygienic surface finish. The optimal choice for posterior restorations where strength and longevity are paramount.",
+        description: "Precision-milled from high-strength zirconia, our Full Contour crown is designed for durability. The optimal choice for posterior restorations where strength and longevity are paramount.",
         specs: [
             { label: "Strength", value: "1400 MPa" },
             { label: "Translucency", value: "35%" },
@@ -727,10 +727,10 @@ export const Crown = props => {
     const [activeProduct, setActiveProduct] = useState(0);
 
     return (
-        <div style={styles.page}>
+        <div className="kpd-crown-page" style={styles.page}>
             <Helmet>
-                <title>Crown &amp; Bridge | KPD Labs Dental Laboratory Florida</title>
-                <meta name="description" content="KPD Labs offers Full Contour Zirconia, Microlayered PFZ, and PMMA Temporary crowns and bridges. Precision CAD/CAM milling for Florida dentists. Fast turnaround." />
+                <title>Zirconia Crown &amp; Bridge Lab for Florida Practices | KPD Labs</title>
+                <meta name="description" content="KPD Labs makes full-contour zirconia, MiYO-characterized zirconia, and milled PMMA provisionals for Florida dental practices. Explore your options and send a case." />
                 <link rel="canonical" href="https://kpdlabs.com/crownandbridge" />
             </Helmet>
             {/* Hero */}
@@ -742,6 +742,7 @@ export const Crown = props => {
                     <p style={styles.heroEyebrow}>KPD Dental Laboratory</p>
                     <h1 style={styles.heroTitle}>Crown <span style={styles.heroAmp}>&</span> Bridge</h1>
                     <div style={styles.heroRule}/>
+                    <p style={styles.heroIntro}>Full-contour zirconia, MiYO-characterized zirconia, and milled PMMA provisionals for Florida dental practices.</p>
                     <p style={styles.heroBreadcrumb}><a href="/" style={styles.breadcrumbLink}>Home</a> <span style={styles.breadcrumbSep}>›</span> Products <span style={styles.breadcrumbSep}>›</span> Crown & Bridge</p>
                 </div>
             </div>
@@ -750,18 +751,21 @@ export const Crown = props => {
             <div style={styles.selectorSection}>
                 <p style={styles.eyebrow}>Our Offerings</p>
                 <h2 style={styles.sectionTitle}>Choose Your Restoration</h2>
-                <div style={styles.tabRow}>
+                <div style={styles.tabRow} role="group" aria-label="Restoration options">
                     {products.map((p, i) => (
                         <button
-                            key={i}
+                            key={p.name}
+                            type="button"
+                            aria-pressed={activeProduct === i}
+                            className="kpd-crown-choice"
                             onClick={() => setActiveProduct(i)}
                             style={{
                                 ...styles.tab,
                                 ...(activeProduct === i ? styles.tabActive : {})
                             }}
                         >
-                            <span style={styles.tabTag}>{p.tag}</span>
-                            <span style={styles.tabName}>{p.name}</span>
+                            <span style={{ ...styles.tabTag, color: activeProduct === i ? gold : bronze }}>{p.tag}</span>
+                            <span style={{ ...styles.tabName, color: activeProduct === i ? white : dark }}>{p.name}</span>
                         </button>
                     ))}
                 </div>
@@ -774,7 +778,10 @@ export const Crown = props => {
                         <p style={styles.productTag}>{products[activeProduct].tag}</p>
                         <h3 style={styles.productName}>{products[activeProduct].name}</h3>
                         <p style={styles.productDesc}>{products[activeProduct].description}</p>
-                        <a href="/signup" style={styles.ctaBtn}>Send Us a Case →</a>
+                        <div style={styles.caseActions}>
+                            <a href="/signup" style={styles.ctaBtn}>Send Us a Case →</a>
+                            <a href="/login" style={styles.clientLink}>Already a client? Log in</a>
+                        </div>
                     </div>
                     <div style={styles.productRight}>
                         <div style={styles.specsGrid}>
@@ -829,13 +836,17 @@ export const Crown = props => {
             <div style={styles.ctaBanner}>
                 <h2 style={styles.ctaBannerTitle}>Ready to Send a Case?</h2>
                 <p style={styles.ctaBannerSub}>Our team is ready to deliver precision restorations that exceed your expectations.</p>
-                <a href="/signup" style={styles.ctaBannerBtn}>Get Started →</a>
+                <div style={{ ...styles.caseActions, justifyContent: "center" }}>
+                    <a href="/signup" style={styles.ctaBannerBtn}>Send Us a Case →</a>
+                    <a href="/login" style={{ ...styles.clientLink, color: white }}>Already a client? Log in</a>
+                </div>
             </div>
         </div>
     );
 };
 
 const gold = "#ffaa17";
+const bronze = "#875400";
 const dark = "#222429";
 const light = "#f8f6f1";
 const white = "#ffffff";
@@ -852,52 +863,55 @@ const styles = {
     heroTitle: { fontSize: "clamp(52px, 7vw, 88px)", fontWeight: "400", color: white, lineHeight: "1.05", marginBottom: "24px", letterSpacing: "-1px" },
     heroAmp: { color: gold },
     heroRule: { width: "60px", height: "2px", backgroundColor: gold, margin: "0 auto 24px" },
+    heroIntro: { color: "#f1e7d7", fontSize: "clamp(15px, 2vw, 18px)", maxWidth: "540px", lineHeight: 1.55, margin: "0 auto 20px", fontFamily: "'Arial', sans-serif" },
+    caseActions: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px 20px" },
+    clientLink: { color: bronze, fontSize: "14px", fontFamily: "'Arial', sans-serif", textDecoration: "underline", textUnderlineOffset: "3px" },
     heroBreadcrumb: { fontSize: "13px", color: "rgba(255,255,255,0.55)", fontFamily: "'Arial', sans-serif" },
     breadcrumbLink: { color: "rgba(255,255,255,0.55)", textDecoration: "none" },
     breadcrumbSep: { margin: "0 8px", color: gold },
 
     // Selector
-    selectorSection: { padding: "100px 60px", maxWidth: "1200px", margin: "0 auto" },
-    eyebrow: { fontSize: "10px", letterSpacing: "4px", textTransform: "uppercase", color: gold, fontFamily: "'Arial', sans-serif", fontWeight: "600", marginBottom: "12px" },
+    selectorSection: { padding: "clamp(44px, 8vw, 100px) clamp(16px, 5vw, 60px)", maxWidth: "1200px", margin: "0 auto" },
+    eyebrow: { fontSize: "10px", letterSpacing: "4px", textTransform: "uppercase", color: bronze, fontFamily: "'Arial', sans-serif", fontWeight: "600", marginBottom: "12px" },
     eyebrowLight: { fontSize: "10px", letterSpacing: "4px", textTransform: "uppercase", color: gold, fontFamily: "'Arial', sans-serif", fontWeight: "600", marginBottom: "12px" },
     sectionTitle: { fontSize: "clamp(28px, 4vw, 44px)", fontWeight: "400", color: dark, marginBottom: "48px", letterSpacing: "-0.5px" },
     tabRow: { display: "flex", gap: "2px", marginBottom: "60px", flexWrap: "wrap" },
-    tab: { flex: "1", minWidth: "200px", padding: "24px 28px", backgroundColor: white, border: `1px solid ${border}`, cursor: "pointer", textAlign: "left", display: "flex", flexDirection: "column", gap: "6px", transition: "all 0.2s ease" },
+    tab: { flex: "1", minWidth: "200px", padding: "24px 28px", backgroundColor: white, border: `1px solid ${border}`, cursor: "pointer", textAlign: "left", display: "flex", flexDirection: "column", gap: "6px", transition: "none" },
     tabActive: { backgroundColor: dark, borderColor: dark },
     tabTag: { fontSize: "9px", letterSpacing: "2px", textTransform: "uppercase", color: gold, fontFamily: "'Arial', sans-serif", fontWeight: "700" },
     tabName: { fontSize: "15px", fontWeight: "400", color: white, fontFamily: "'Georgia', serif" },
-    productDetail: { display: "flex", gap: "80px", alignItems: "flex-start", flexWrap: "wrap" },
-    productLeft: { flex: "1", minWidth: "300px", position: "relative", paddingLeft: "24px" },
+    productDetail: { display: "flex", gap: "clamp(24px, 6vw, 80px)", alignItems: "flex-start", flexWrap: "wrap" },
+    productLeft: { flex: "1", minWidth: "min(100%, 300px)", position: "relative", paddingLeft: "24px" },
     productAccent: { position: "absolute", left: "0", top: "0", width: "3px", height: "100%", backgroundColor: gold },
-    productTag: { fontSize: "9px", letterSpacing: "2px", textTransform: "uppercase", color: gold, fontFamily: "'Arial', sans-serif", fontWeight: "700", marginBottom: "12px" },
+    productTag: { fontSize: "9px", letterSpacing: "2px", textTransform: "uppercase", color: bronze, fontFamily: "'Arial', sans-serif", fontWeight: "700", marginBottom: "12px" },
     productName: { fontSize: "clamp(28px, 3vw, 40px)", fontWeight: "400", color: dark, marginBottom: "20px", letterSpacing: "-0.5px" },
     productDesc: { fontSize: "15px", color: muted, fontFamily: "'Arial', sans-serif", lineHeight: "1.8", marginBottom: "36px" },
     ctaBtn: { display: "inline-block", padding: "14px 36px", backgroundColor: dark, color: white, textDecoration: "none", fontSize: "11px", letterSpacing: "2px", textTransform: "uppercase", fontFamily: "'Arial', sans-serif", fontWeight: "700" },
-    productRight: { flex: "1", minWidth: "280px" },
+    productRight: { flex: "1", minWidth: "min(100%, 280px)" },
     specsGrid: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: "2px", backgroundColor: border },
     specCard: { backgroundColor: white, padding: "24px 20px", display: "flex", flexDirection: "column", gap: "8px" },
     specLabel: { fontSize: "9px", letterSpacing: "2px", textTransform: "uppercase", color: muted, fontFamily: "'Arial', sans-serif", fontWeight: "700" },
     specValue: { fontSize: "16px", fontWeight: "400", color: dark, fontFamily: "'Georgia', serif" },
 
     // Why
-    whySection: { backgroundColor: dark, padding: "100px 60px", borderTop: `3px solid ${gold}` },
+    whySection: { backgroundColor: dark, padding: "clamp(44px, 8vw, 100px) clamp(16px, 5vw, 60px)", borderTop: `3px solid ${gold}` },
     whyInner: { maxWidth: "1200px", margin: "0 auto" },
     whySectionTitle: { fontSize: "clamp(28px, 4vw, 44px)", fontWeight: "400", color: white, marginBottom: "60px", letterSpacing: "-0.5px" },
-    whyGrid: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "2px", backgroundColor: "rgba(255,170,23,0.15)" },
+    whyGrid: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))", gap: "2px", backgroundColor: "rgba(255,170,23,0.15)" },
     whyCard: { backgroundColor: dark, padding: "44px 36px" },
     whyNum: { fontSize: "32px", color: "rgba(255,170,23,0.25)", fontWeight: "400", display: "block", marginBottom: "16px" },
     whyTitle: { fontSize: "18px", color: white, fontWeight: "400", marginBottom: "12px" },
     whyBody: { fontSize: "13px", color: "rgba(255,255,255,0.5)", fontFamily: "'Arial', sans-serif", lineHeight: "1.8", margin: "0" },
 
     // ADA
-    adaSection: { padding: "100px 60px", maxWidth: "1200px", margin: "0 auto" },
+    adaSection: { padding: "clamp(44px, 8vw, 100px) clamp(16px, 5vw, 60px)", maxWidth: "1200px", margin: "0 auto" },
     adaGrid: { display: "flex", flexDirection: "column", gap: "2px", backgroundColor: border },
     adaCard: { backgroundColor: white, padding: "24px 32px", display: "flex", alignItems: "center", gap: "40px", flexWrap: "wrap" },
-    adaCode: { fontSize: "18px", color: gold, fontFamily: "'Georgia', serif", fontWeight: "400", minWidth: "80px" },
+    adaCode: { fontSize: "18px", color: bronze, fontFamily: "'Georgia', serif", fontWeight: "400", minWidth: "80px" },
     adaDesc: { fontSize: "14px", color: muted, fontFamily: "'Arial', sans-serif" },
 
     // CTA Banner
-    ctaBanner: { backgroundColor: dark, borderTop: `3px solid ${gold}`, padding: "80px 60px", textAlign: "center" },
+    ctaBanner: { backgroundColor: dark, borderTop: `3px solid ${gold}`, padding: "clamp(44px, 8vw, 80px) clamp(16px, 5vw, 60px)", textAlign: "center" },
     ctaBannerTitle: { fontSize: "clamp(28px, 4vw, 44px)", fontWeight: "400", color: white, marginBottom: "16px", letterSpacing: "-0.5px" },
     ctaBannerSub: { fontSize: "15px", color: "rgba(255,255,255,0.55)", fontFamily: "'Arial', sans-serif", marginBottom: "40px", maxWidth: "500px", margin: "0 auto 40px" },
     ctaBannerBtn: { display: "inline-block", padding: "16px 48px", backgroundColor: gold, color: dark, textDecoration: "none", fontSize: "12px", letterSpacing: "2px", textTransform: "uppercase", fontFamily: "'Arial', sans-serif", fontWeight: "700" },

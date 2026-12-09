@@ -70,6 +70,10 @@
 .kpd-info-reading article { margin-bottom:26px; }
 .kpd-info-reading article h2 { font-size:clamp(1.45rem,3vw,2.2rem); margin:29px 0 10px; }
 .kpd-info-reading article p + p { margin-top:14px; }
+.kpd-info-ivory .kpd-info-reading article :is(ul,ol) { padding-inline-start:1.4em; margin:0 0 1rem; }
+.kpd-info-ivory .kpd-info-reading article li { color:var(--info-body); line-height:1.65; margin-block:.4em; }
+.kpd-info-ivory .kpd-info-reading article ul > li { list-style:disc; }
+.kpd-info-ivory .kpd-info-reading article ol > li { list-style:decimal; }
 #submission-guidelines,#kpd-story-connect-title { scroll-margin-top:24px; }
 @media(max-width:850px) {
     .kpd-info-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }

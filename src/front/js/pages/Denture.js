@@ -185,8 +185,8 @@ export const Denture = props => {
     return (
         <div style={styles.page}>
             <Helmet>
-                <title>KPD Premier Denture | KPD Labs Dental Laboratory Florida</title>
-                <meta name="description" content="The KPD Premier Denture — CNC-milled fracture-resistant PMMA base with hand-characterized Vita Akzent gingiva. Lifelike aesthetics for Florida dental practices." />
+                <title>Digital Denture Lab for Florida Dental Practices | KPD Labs</title>
+                <meta name="description" content="KPD Labs makes milled digital dentures for Florida dental practices. Digital scans are preferred, and physical impressions are accepted. See what to send." />
                 <link rel="canonical" href="https://kpdlabs.com/denture" />
             </Helmet>
             {/* Hero */}
@@ -198,6 +198,7 @@ export const Denture = props => {
                     <p style={styles.heroEyebrow}>KPD Dental Laboratory</p>
                     <h1 style={styles.heroTitle}>KPD Premier Denture</h1>
                     <div style={styles.heroRule}/>
+                    <p style={styles.heroSummary}>Milled digital dentures for Florida dental practices. Digital scans preferred; physical impressions accepted.</p>
                     <p style={styles.heroBreadcrumb}><a href="/" style={styles.breadcrumbLink}>Home</a> <span style={styles.breadcrumbSep}>›</span> Products <span style={styles.breadcrumbSep}>›</span> Denture</p>
                 </div>
             </div>
@@ -219,7 +220,10 @@ export const Denture = props => {
                         <p style={styles.overviewDesc}>
                             It's the difference between a denture and a restoration.
                         </p>
-                        <a href="/signup" style={styles.ctaBtn}>Send Us a Case →</a>
+                        <div style={styles.overviewActions}>
+                            <a href="/signup" style={styles.ctaBtn}>Send Us a Case →</a>
+                            <a href="/blogs/digital-denture-records" style={styles.recordsLink}>See what records to send</a>
+                        </div>
                     </div>
                     <div style={styles.overviewRight}>
                         <div style={styles.specsStack}>
@@ -312,6 +316,7 @@ const styles = {
     heroEyebrow: { fontSize: "10px", letterSpacing: "4px", textTransform: "uppercase", color: gold, fontFamily: "'Arial', sans-serif", fontWeight: "600", marginBottom: "20px" },
     heroTitle: { fontSize: "clamp(40px, 6vw, 80px)", fontWeight: "400", color: white, lineHeight: "1.05", marginBottom: "24px", letterSpacing: "-1px" },
     heroRule: { width: "60px", height: "2px", backgroundColor: gold, margin: "0 auto 24px" },
+    heroSummary: { color: "#f4eee3", maxWidth: "46ch", margin: "0 auto 18px", font: "400 16px/1.55 Arial, sans-serif" },
     heroBreadcrumb: { fontSize: "13px", color: "rgba(255,255,255,0.55)", fontFamily: "'Arial', sans-serif" },
     breadcrumbLink: { color: "rgba(255,255,255,0.55)", textDecoration: "none" },
     breadcrumbSep: { margin: "0 8px", color: gold },
@@ -325,6 +330,8 @@ const styles = {
     overviewTitle: { fontSize: "clamp(30px, 4vw, 46px)", fontWeight: "400", color: dark, marginBottom: "24px", letterSpacing: "-0.5px", lineHeight: "1.15" },
     overviewDesc: { fontSize: "15px", color: muted, fontFamily: "'Arial', sans-serif", lineHeight: "1.8", marginBottom: "20px" },
     ctaBtn: { display: "inline-block", padding: "14px 36px", backgroundColor: dark, color: white, textDecoration: "none", fontSize: "11px", letterSpacing: "2px", textTransform: "uppercase", fontFamily: "'Arial', sans-serif", fontWeight: "700", marginTop: "16px" },
+    overviewActions: { display: "flex", alignItems: "baseline", flexWrap: "wrap", columnGap: "20px", rowGap: "12px" },
+    recordsLink: { color: "#634523", font: "600 14px/1.5 Arial, sans-serif", textDecoration: "underline", textUnderlineOffset: "3px" },
     overviewRight: { flex: "1", minWidth: "280px" },
     specsStack: { display: "flex", flexDirection: "column", gap: "2px", backgroundColor: border },
     specRow: { backgroundColor: white, padding: "20px 24px", display: "flex", justifyContent: "space-between", alignItems: "center", gap: "20px", flexWrap: "wrap" },

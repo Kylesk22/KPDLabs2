@@ -1,4 +1,5 @@
 """Durable outbound label purchases. Never automatically repeat an uncertain purchase."""
+import hashlib
 import json
 import os
 import re
@@ -68,6 +69,30 @@ def doctor_for(case, user):
     return (case.doctor_name or f'{user.fname} {user.lname}').strip()
 
 
+def practice_for(user):
+    return (user.practice or '').strip()
+
+
+def shipping_destination(user, doctor):
+    practice = practice_for(user)
+    address = address_for(user, practice or doctor)
+    if practice:
+        # The practice is the recipient; case-level doctor names stay on the packing list.
+        address['company'] = ''
+    return address
+
+
+def destination_key(user, address):
+    # There is no separate practice/location record. Require the saved practice
+    # and all address parts to match. Only fold case and whitespace; punctuation,
+    # suite identifiers and ZIP extensions can distinguish different destinations.
+    normalize = lambda value: ' '.join(value.casefold().split())
+    practice = normalize(practice_for(user))
+    identity = [practice or None, None if practice else user.id,
+                *(normalize(address[key]) for key in ('street1', 'city', 'state', 'zip', 'country'))]
+    return hashlib.sha256(json.dumps(identity).encode('utf-8')).hexdigest()
+
+
 def package_values(value):
     if not isinstance(value, dict):
         raise ShippingError('Enter the package size and weight.')
@@ -91,9 +116,12 @@ def selected_cases(ids, lock=False):
         raise ShippingError('A selected case no longer exists. Refresh the queue.')
     if set(ids) & adw_case_ids():
         raise ShippingError('ADW cases must use the ADW shipping panel.')
-    user = db.session.get(User, cases[0].user_id)
-    if not user or any(c.user_id != user.id or doctor_for(c, user) != doctor_for(cases[0], user) for c in cases):
-        raise ShippingError('Ship cases for one dentist and customer account together.')
+    users = {user_id: db.session.get(User, user_id) for user_id in {case.user_id for case in cases}}
+    if not all(users.values()):
+        raise ShippingError('A customer account is missing. Refresh the queue.')
+    locations = {destination_key(users[c.user_id], shipping_destination(users[c.user_id], doctor_for(c, users[c.user_id]))) for c in cases}
+    if len(locations) != 1:
+        raise ShippingError('Ship cases for one practice at one delivery address together.')
     for case in cases:
         if case.status != 'Ready to Ship' or held(case.hold):
             raise ShippingError('A case is no longer ready to ship or is on hold. Refresh the queue.')
@@ -107,13 +135,14 @@ def selected_cases(ids, lock=False):
             raise ShippingError(f'Case #{case.id} has reached its history limit. Review it before purchasing postage.')
         if any(entry.startswith('Tracking Number:') for entry in logs):
             raise ShippingError('A selected case already has tracking. Review its existing label before buying another.')
-    return cases, user
+    return cases, users
 
 
-def snapshot_for(cases, user, parcel):
-    doctor = doctor_for(cases[0], user)
-    return dict(cases=[c.id for c in cases], doctor=doctor,
-                address=address_for(user, doctor), parcel=parcel)
+def snapshot_for(cases, users, parcel):
+    user = users[cases[0].user_id]
+    doctors = list(dict.fromkeys(doctor_for(c, users[c.user_id]) for c in cases))
+    return dict(cases=[c.id for c in cases], doctor=doctors[0], doctors=doctors,
+                practice=practice_for(user), address=shipping_destination(user, doctors[0]), parcel=parcel)
 
 
 class ShippoProvider:
@@ -155,10 +184,10 @@ def serialize_shipment(shipment):
 
 
 def create_quote(ids, parcel, staff_id, group_id=None, box_number=1, box_count=1, commit=True):
-    cases, user = selected_cases(ids)
+    cases, users = selected_cases(ids)
     if KPDShipmentCase.query.filter(KPDShipmentCase.case_id.in_(ids)).first():
         raise ShippingError('A label already exists or a purchase is pending for one of these cases. Open shipment history.')
-    snapshot = snapshot_for(cases, user, package_values(parcel))
+    snapshot = snapshot_for(cases, users, package_values(parcel))
     raw = provider().quote(snapshot)
     rates = []
     for rate in raw.get('rates', []):
@@ -173,20 +202,24 @@ def create_quote(ids, parcel, staff_id, group_id=None, box_number=1, box_count=1
     rates.sort(key=lambda rate: (not (rate['provider'].upper() == 'UPS' and rate['token'] == 'ups_ground'), rate['amount_cents']))
     shipment = KPDShipment(id=str(uuid.uuid4()), group_id=group_id, box_number=box_number, box_count=box_count,
                            state='quoted', created_at=now_utc(), created_by=staff_id,
-                           customer_id=user.id, snapshot=snapshot, rates=rates)
+                           customer_id=cases[0].user_id, snapshot=snapshot, rates=rates)
     db.session.add(shipment)
     if commit:
         db.session.commit()
     return serialize_shipment(shipment)
 
 
-def create_group_quote(boxes, staff_id):
+def create_group_quote(boxes, staff_id, expected_destination=None):
     if not isinstance(boxes, list) or not 1 <= len(boxes) <= 20 or any(not isinstance(b, dict) for b in boxes):
         raise ShippingError('Prepare between 1 and 20 boxes.')
     if any(not isinstance(b.get('cases'), list) or not b['cases'] for b in boxes):
         raise ShippingError('Assign at least one case to each box, or remove the empty box.')
     # Validate the entire packing plan before requesting rates for any box.
-    selected_cases([case for box in boxes for case in box['cases']])
+    cases, users = selected_cases([case for box in boxes for case in box['cases']])
+    user = users[cases[0].user_id]
+    address = shipping_destination(user, doctor_for(cases[0], user))
+    if expected_destination is not None and expected_destination != destination_key(user, address):
+        raise ShippingError('The saved practice or delivery address changed. Refresh the queue before requesting rates.')
     for box in boxes:
         package_values(box.get('parcel'))
     group_id = str(uuid.uuid4())
@@ -229,8 +262,8 @@ def reserve_purchase(shipment, rate_id, amount_cents):
     selected = next((r for r in shipment.rates if r['id'] == rate_id), None)
     if not selected or type(amount_cents) is not int or selected['amount_cents'] != amount_cents:
         raise ShippingError('The selected rate or price changed. Refresh the quote.')
-    cases, user = selected_cases(shipment.snapshot['cases'], lock=True)
-    if snapshot_for(cases, user, shipment.snapshot['parcel']) != shipment.snapshot:
+    cases, users = selected_cases(shipment.snapshot['cases'], lock=True)
+    if snapshot_for(cases, users, shipment.snapshot['parcel']) != shipment.snapshot:
         raise ShippingError('The recipient or address changed. Prepare a new shipment.')
     if KPDShipmentCase.query.filter(KPDShipmentCase.case_id.in_(shipment.snapshot['cases'])).first():
         raise ShippingError('Another label purchase already includes one of these cases. Open shipment history.')

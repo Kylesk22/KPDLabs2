@@ -9,7 +9,7 @@ from api.kpd_reporting import build_report, report_csv, held, case_logs, FLORIDA
 from api.kpd_manufacturing import manufacturing_queue, prepare_labels, confirm_labels
 from api.kpd_archive import search_archive
 from api.kpd_shipments import (KPDShipment, KPDShipmentCase, ShippingError, adw_case_ids,
-                               doctor_for, address_for, serialize_shipment, create_quote,
+                               doctor_for, practice_for, shipping_destination, destination_key, serialize_shipment, create_quote,
                                buy_label, reconcile, mark_shipped, create_group_quote, buy_group, mark_group_shipped)
 
 
@@ -115,15 +115,19 @@ def register_operations(api):
                 legacy.append(dict(id=case.id, doctor=doctor_for(case, user)))
                 continue
             doctor = doctor_for(case, user)
-            key = (user.id, doctor)
+            try:
+                address, error = shipping_destination(user, doctor), None
+                key = destination_key(user, address)
+            except ShippingError as exc:
+                address, error = None, str(exc)
+                key = f'address-needed:{user.id}'
             if key not in groups:
-                try:
-                    address, error = address_for(user, doctor), None
-                except ShippingError as exc:
-                    address, error = None, str(exc)
-                groups[key] = dict(key=f'{user.id}:{doctor}', customer_id=user.id, doctor=doctor,
-                                   address=address, address_error=error, cases=[])
-            groups[key]['cases'].append(dict(id=case.id, patient=case.name or '', product=case.product or '', type=case.type or ''))
+                groups[key] = dict(key=key, customer_id=user.id, doctor=doctor, doctors=[],
+                                   practice=practice_for(user), address=address, address_error=error, cases=[])
+            group = groups[key]
+            if doctor not in group['doctors']:
+                group['doctors'].append(doctor)
+            group['cases'].append(dict(id=case.id, doctor=doctor, patient=case.name or '', product=case.product or '', type=case.type or ''))
         history = KPDShipment.query.filter(KPDShipment.state != 'quoted').order_by(KPDShipment.created_at.desc()).limit(100).all()
         response = jsonify(groups=list(groups.values()), history=[serialize_shipment(s) for s in history], legacy=legacy,
                            default_parcel=dict(length='6', width='4', height='4', weight='1'))
@@ -145,7 +149,8 @@ def register_operations(api):
     @api.route('/admin/operations/shipping/groups/quotes', methods=['POST'])
     @admin_only
     def group_quote(staff):
-        return jsonify(create_group_quote(body().get('boxes'), staff.id))
+        data = body()
+        return jsonify(create_group_quote(data.get('boxes'), staff.id, data.get('destination_key')))
 
     @api.route('/admin/operations/shipping/groups/<group_id>/buy', methods=['POST'])
     @admin_only

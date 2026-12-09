@@ -242,12 +242,86 @@ class OperationsTests(unittest.TestCase):
         case.log=json.dumps(['X'*1950]); db.session.commit()
         self.assertEqual(self.quote().status_code,409)
         self.assertEqual(self.provider.purchases,0)
-    def test_mixed_dentists_and_legacy_tracking_blocked(self):
-        db.session.get(Case,5).doctor_name='Other dentist'; db.session.commit()
-        self.assertEqual(self.quote().status_code,409)
-        db.session.get(Case,1).add_log('Tracking Number: LEGACY'); db.session.commit()
-        self.assertEqual(self.quote([1]).status_code,409)
-        self.assertEqual(len(self.client.get('/api/admin/operations/shipping').json['legacy']),1)
+    def test_doctor_name_variations_do_not_split_an_account_and_legacy_tracking_is_blocked(self):
+        db.session.get(Case, 4).doctor_name = 'Dr Adele Example'
+        db.session.get(Case, 5).doctor_name = 'Adele'
+        db.session.commit()
+        groups = self.client.get('/api/admin/operations/shipping').json['groups']
+        self.assertEqual(len(groups), 1)
+        self.assertEqual(groups[0]['doctors'], ['Adele Example', 'Dr Adele Example', 'Adele'])
+        self.assertEqual(self.quote().status_code, 200)
+        db.session.get(Case, 1).add_log('Tracking Number: LEGACY'); db.session.commit()
+        self.assertEqual(self.quote([1]).status_code, 409)
+        self.assertEqual(len(self.client.get('/api/admin/operations/shipping').json['legacy']), 1)
+
+    def test_two_accounts_for_same_practice_and_address_share_one_box(self):
+        first, second = db.session.get(User, 2), db.session.get(User, 3)
+        first.practice, second.practice = 'Example Gate Dental', '  example  gate dental '
+        second.address = '123  EXAMPLE ST, orlando, fl, 32801'
+        db.session.get(Case, 5).user_id = 3
+        db.session.get(Case, 5).doctor_name = 'Dr. Casey Example'
+        db.session.commit()
+        groups = self.client.get('/api/admin/operations/shipping').json['groups']
+        self.assertEqual(len(groups), 1)
+        group = groups[0]
+        self.assertEqual(group['practice'], 'Example Gate Dental')
+        self.assertEqual(group['cases'][-1]['doctor'], 'Dr. Casey Example')
+        self.assertEqual(group['address']['name'], 'Example Gate Dental')
+        response = self.post('shipping/groups/quotes', {'destination_key': group['key'], 'boxes': [{
+            'cases': [c['id'] for c in group['cases']], 'parcel': dict(length='6', width='4', height='4', weight='1')
+        }]})
+        self.assertEqual(response.status_code, 200)
+        q = response.json
+        self.assertEqual(len(q['boxes']), 1)
+        box = q['boxes'][0]
+        self.assertEqual(box['cases'], [1, 2, 3, 4, 5])
+        self.assertEqual(box['doctors'], ['Adele Example', 'Dr. Casey Example'])
+        self.assertEqual(box['rates'][0]['token'], 'ups_ground')
+        bought = self.post(f"shipping/groups/{q['id']}/buy", dict(
+            boxes=[dict(id=box['id'], rate_id='ground', amount_cents=825)], total_cents=825))
+        self.assertEqual(bought.status_code, 200)
+        self.assertEqual(self.provider.purchases, 1)
+        self.assertEqual(db.session.get(Case, 5).status, 'Ready to Ship')
+        self.assertEqual(self.post(f"shipping/groups/{q['id']}/shipped", {}).status_code, 200)
+        self.assertTrue(all(case.status == 'Shipped' for case in Case.query.all()))
+
+    def test_separate_suites_distinct_practices_and_missing_names_do_not_merge(self):
+        first, second = db.session.get(User, 2), db.session.get(User, 3)
+        first.address = '12-3 Example St, Suite 100, Orlando, FL, 32801'
+        db.session.get(Case, 5).user_id = 3
+        for practice_a, practice_b, address_b in (
+            ('Same Dental', 'Same Dental', '123 Example St, Suite 100, Orlando, FL, 32801'),
+            ('Same Dental', 'Same Dental', '12-3 Example St, Suite 101, Orlando, FL, 32801'),
+            ('Same Dental', 'Same Dental', '12-3 Example St, Suite 100, Orlando, FL, 32801-1234'),
+            ('Same Dental', 'Other Dental', first.address),
+            (None, None, first.address),
+        ):
+            with self.subTest(practice=practice_b, address=address_b):
+                first.practice, second.practice, second.address = practice_a, practice_b, address_b
+                db.session.commit()
+                data = self.client.get('/api/admin/operations/shipping').json
+                self.assertEqual(len(data['groups']), 2)
+                self.assertEqual(self.quote([1, 5]).status_code, 409)
+        second.address = 'not a complete address'; db.session.commit()
+        group = self.client.get('/api/admin/operations/shipping').json['groups'][1]
+        self.assertIsNone(group['address'])
+        self.assertTrue(group['address_error'])
+
+    def test_stale_queue_address_blocks_quote_and_changed_address_blocks_buy(self):
+        user = db.session.get(User, 2)
+        old_key = self.client.get('/api/admin/operations/shipping').json['groups'][0]['key']
+        user.address = '99 Changed St, Orlando, FL, 32801'; db.session.commit()
+        body = {'destination_key': old_key, 'boxes': [{'cases':[1], 'parcel':dict(length='6', width='4', height='4', weight='1')}]}
+        self.assertEqual(self.post('shipping/groups/quotes', body).status_code, 409)
+        self.assertEqual(KPDShipment.query.count(), 0)
+        body['destination_key'] = self.client.get('/api/admin/operations/shipping').json['groups'][0]['key']
+        q = self.post('shipping/groups/quotes', body).json
+        user.address = '100 Another St, Orlando, FL, 32801'; db.session.commit()
+        bought = self.post(f"shipping/groups/{q['id']}/buy", dict(
+            boxes=[dict(id=q['boxes'][0]['id'], rate_id='ground', amount_cents=825)], total_cents=825))
+        self.assertEqual(bought.status_code, 409)
+        self.assertEqual(self.provider.purchases, 0)
+
     def test_report_reads_closed_cases_and_csv(self):
         case=db.session.get(Case,1); case.status='Closed'; case.add_log('Shipped: 11/18/2026 10:00:00'); db.session.commit()
         query='reports?start=2026-11-18&end=2026-11-18&view=shipped'
@@ -328,7 +402,7 @@ class OperationsTests(unittest.TestCase):
         for ids in ([[1,2],[2,3]], [[1],[]], []):
             response=self.post('shipping/groups/quotes',{'boxes':[dict(cases=b,parcel=dict(length='6',width='4',height='4',weight='1')) for b in ids]})
             self.assertEqual(response.status_code,409)
-        db.session.get(Case,5).doctor_name='Other'; db.session.commit()
+        db.session.get(Case,5).user_id=3; db.session.commit()
         self.assertEqual(self.group_quote().status_code,409)
         self.assertEqual(KPDShipment.query.count(),0)
 

@@ -4,6 +4,8 @@ import { OperationsLayout, operationsRequest, dollars, CaseLink } from '../compo
 function Address({ address }) {
   return address ? <address>{address.name}{address.company && <><br />{address.company}</>}<br />{address.street1}<br />{address.city}, {address.state} {address.zip}</address> : null;
 }
+const destinationName = group => group.practice || 'Practice name not set';
+const doctorNames = group => (group.doctors || [group.doctor]).filter(Boolean).join(' · ');
 const statusLabels = { purchased: 'Label ready — not shipped', shipped: 'Shipped', purchasing: 'Purchase needs review', uncertain: 'Purchase needs review', failed: 'Label not created', not_purchased: 'Not purchased' };
 
 export default function KPDShipping() {
@@ -31,9 +33,9 @@ export default function KPDShipping() {
   const leftBehind = group ? group.cases.filter(c => !assignments[c.id]).length : 0;
 
   function invalidate() { setQuote(null); setRates({}); setResult(null); }
-  async function getQuote(packingBoxes = boxes, packing = assignments) {
+  async function getQuote(packingBoxes = boxes, packing = assignments, destination = group) {
     invalidate();
-    const fresh = await operationsRequest('shipping/groups/quotes', { method: 'POST', body: JSON.stringify({ boxes: packingBoxes.map(box => ({ cases: caseIds(box, packing), parcel: box.parcel })) }) });
+    const fresh = await operationsRequest('shipping/groups/quotes', { method: 'POST', body: JSON.stringify({ destination_key: destination.key, boxes: packingBoxes.map(box => ({ cases: caseIds(box, packing), parcel: box.parcel })) }) });
     setQuote(fresh);
     setRates(Object.fromEntries(fresh.boxes.map(box => {
       const ground = box.rates.find(rate => rate.provider.toUpperCase() === 'UPS' && rate.token === 'ups_ground');
@@ -45,7 +47,7 @@ export default function KPDShipping() {
       const first = { key: nextBox.current++, parcel: { ...data.default_parcel } };
       const packing = Object.fromEntries(item.cases.map(c => [c.id, first.key]));
       setGroup(item); setBoxes([first]); setAssignments(packing); setResult(null);
-      await getQuote([first], packing);
+      await getQuote([first], packing, item);
     });
   }
   function addBox() {
@@ -91,14 +93,14 @@ export default function KPDShipping() {
   }, {})).map(items => items.sort((a, b) => a.box_number - b.box_number)) : [];
 
   return <OperationsLayout active="shipping">
-    <header className="kpd-ops-heading"><div><p className="kpd-eyebrow">FROM FINISHED CASE TO FRONT DOOR</p><h1>Shipping</h1><p>All ready cases selected. Add a box whenever you need one.</p></div><button disabled={busy} onClick={() => action(load)}>Refresh queue</button></header>
+    <header className="kpd-ops-heading"><div><p className="kpd-eyebrow">FROM FINISHED CASE TO FRONT DOOR</p><h1>Shipping</h1><p>Pack ready cases for the same practice location together. Add boxes as needed.</p></div><button disabled={busy} onClick={() => action(load)}>Refresh queue</button></header>
     {error && <div className="kpd-notice kpd-error" role="alert">{error}</div>}
     {!data && !error && <p role="status">Loading ready cases.</p>}
     {result && <section className="kpd-notice" role="status"><h2>{result.errors.length ? 'Review your boxes below' : 'Your labels are ready'}</h2><p>{result.boxes.filter(b => b.label_url).length} label(s) saved. Print each on 4 x 6 paper at actual size (100%).</p><div className="kpd-actions">{result.boxes.filter(b => b.label_url).map(b => <React.Fragment key={b.id}>{labelLink(b)}</React.Fragment>)}</div><small>Creating or printing labels does not mark the cases shipped. Confirm departure in shipment history.</small></section>}
     {group && <section className="kpd-panel kpd-shipment-review" aria-label="Review shipment">
-      <div className="kpd-section-heading"><div><p className="kpd-eyebrow">REVIEW SHIPMENT</p><h2>{group.doctor}</h2></div><button disabled={busy} onClick={() => { setGroup(null); invalidate(); }}>Close</button></div>
+      <div className="kpd-section-heading"><div><p className="kpd-eyebrow">REVIEW SHIPMENT</p><h2>{destinationName(group)}</h2><p>{doctorNames(group)}</p></div><button disabled={busy} onClick={() => { setGroup(null); invalidate(); }}>Close</button></div>
       <div className="kpd-shipping-columns"><div><h3>Pack your cases</h3><p>Choose a box for each case, or leave it in the lab.</p>
-        <div className="kpd-checklist">{group.cases.map(c => <label className="kpd-case-assignment" key={c.id}><span><strong>#{c.id} — {c.patient}</strong><small>{c.type} · {c.product}</small></span><select disabled={busy} aria-label={`Box for case ${c.id}`} value={assignments[c.id] || ''} onChange={e => { invalidate(); setAssignments({ ...assignments, [c.id]: Number(e.target.value) || null }); }}><option value="">Leave in lab</option>{boxes.map((box, index) => <option key={box.key} value={box.key}>Box {index + 1}</option>)}</select></label>)}</div>
+        <div className="kpd-checklist">{group.cases.map(c => <label className="kpd-case-assignment" key={c.id}><span><strong>#{c.id} — {c.patient}</strong><small>{[c.doctor, c.type, c.product].filter(Boolean).join(' · ')}</small></span><select disabled={busy} aria-label={`Box for case ${c.id}`} value={assignments[c.id] || ''} onChange={e => { invalidate(); setAssignments({ ...assignments, [c.id]: Number(e.target.value) || null }); }}><option value="">Leave in lab</option>{boxes.map((box, index) => <option key={box.key} value={box.key}>Box {index + 1}</option>)}</select></label>)}</div>
         <p className="kpd-packing-summary">{group.cases.length - leftBehind} shipping · {leftBehind} staying in the lab</p>
       </div><div><h3>Deliver to</h3><Address address={group.address} /><p>Each box gets its own 4 x 6 label and tracking number. Cases keep the tracking for the box they are packed in.</p></div></div>
       <div className="kpd-section-heading kpd-box-heading"><h3>{boxes.length} {boxes.length === 1 ? 'box' : 'boxes'}</h3><button disabled={busy || boxes.length >= 20} onClick={addBox}>+ Add box</button></div>
@@ -114,14 +116,14 @@ export default function KPDShipping() {
       {quote ? <div className="kpd-rate-review"><p>{group.cases.length - leftBehind} cases in {boxes.length} {boxes.length === 1 ? 'box' : 'boxes'} · {leftBehind} staying in lab</p><div className="kpd-purchase-total"><span>Total postage</span><strong>{priced ? dollars(total) : 'Choose every service'}</strong></div><button className="kpd-primary" disabled={busy || !priced} onClick={buy}>{busy ? 'Processing…' : `Buy ${boxes.length === 1 ? 'label' : `${boxes.length} labels`}${priced ? ` — ${dollars(total)}` : ''}`}</button></div> : <button className="kpd-primary" disabled={busy || boxes.some(box => !caseIds(box).length)} onClick={() => action(() => getQuote())}>Review shipping {boxes.length === 1 ? 'price' : 'prices'}</button>}
     </section>}
     {data && <>
-      <section className="kpd-panel"><div className="kpd-section-heading"><div><h2>Ready to ship</h2><p>{data.groups.length} dentist groups · {data.groups.reduce((sum, item) => sum + item.cases.length, 0)} cases awaiting a label</p></div><span className="kpd-tag">Default: UPS Ground</span></div>
-        <div className="kpd-queue">{data.groups.map(item => <article key={item.key}><div><h3>{item.doctor}</h3><p>{item.cases.length} cases ready · {item.cases.map(c => `#${c.id}`).join(', ')}</p>{item.address && <small>{item.address.street1} · {item.address.city}, {item.address.state} {item.address.zip}</small>}{item.address_error && <p className="kpd-error-text">{item.address_error}</p>}</div><button className="kpd-primary" disabled={busy || !!item.address_error} onClick={() => prepare(item)}>Prepare shipment</button></article>)}</div>
+      <section className="kpd-panel"><div className="kpd-section-heading"><div><h2>Ready to ship</h2><p>{data.groups.length} practice locations · {data.groups.reduce((sum, item) => sum + item.cases.length, 0)} cases awaiting a label</p></div><span className="kpd-tag">Default: UPS Ground</span></div>
+        <div className="kpd-queue">{data.groups.map(item => <article key={item.key}><div><h3>{destinationName(item)}</h3><p>{doctorNames(item)}</p><p>{item.cases.length} cases ready · {item.cases.map(c => `#${c.id}`).join(', ')}</p>{item.address && <small>{item.address.street1} · {item.address.city}, {item.address.state} {item.address.zip}</small>}{item.address_error && <p className="kpd-error-text">{item.address_error}</p>}</div><button className="kpd-primary" disabled={busy || !!item.address_error} onClick={() => prepare(item)}>Prepare shipment</button></article>)}</div>
         {!data.groups.length && <div className="kpd-empty">You're caught up. Cases appear here when they're ready to ship and off hold.</div>}
       </section>
       <section className="kpd-panel"><div className="kpd-section-heading"><div><h2>Shipment history</h2><p>Saved labels and boxes awaiting departure. Reprinting never purchases postage again.</p></div></div>
         {historyGroups.map(items => {
           const first = items[0], allReady = items.length === first.box_count && items.every(b => ['purchased', 'shipped'].includes(b.state)) && items.some(b => b.state === 'purchased');
-          return <article className="kpd-shipment-history" key={first.group_id || first.id}><div className="kpd-section-heading"><div><h3>{first.doctor} · {first.box_count || 1} {(first.box_count || 1) === 1 ? 'box' : 'boxes'}</h3><p>{new Date(first.created_at).toLocaleString('en-US', { timeZone: 'America/New_York' })} ET</p></div>{first.group_id && first.box_count > 1 && allReady && <button className="kpd-primary" disabled={busy} onClick={() => shipped(first, true)}>Confirm all boxes shipped</button>}</div>
+          return <article className="kpd-shipment-history" key={first.group_id || first.id}><div className="kpd-section-heading"><div><h3>{first.practice || first.doctor} · {first.box_count || 1} {(first.box_count || 1) === 1 ? 'box' : 'boxes'}</h3><p>{new Date(first.created_at).toLocaleString('en-US', { timeZone: 'America/New_York' })} ET</p></div>{first.group_id && first.box_count > 1 && allReady && <button className="kpd-primary" disabled={busy} onClick={() => shipped(first, true)}>Confirm all boxes shipped</button>}</div>
             {items.map(item => <div className="kpd-history-box" key={item.id}><div className="kpd-section-heading"><h3>Box {item.box_number || 1} · {item.cases.length} cases</h3><span className={`kpd-tag ${['uncertain', 'purchasing'].includes(item.state) ? 'kpd-tag-warning' : ''}`}>{statusLabels[item.state] || item.state}</span></div><p>{item.cases.map(id => `#${id}`).join(', ')}</p>
               {item.tracking_number && <p>Tracking: <strong>{item.tracking_number}</strong> · {item.selected_rate.provider} {item.selected_rate.service} · {dollars(item.selected_rate.amount_cents)}</p>}
               <div className="kpd-actions">{item.label_url && labelLink(item)}{item.state === 'purchased' && <button disabled={busy} onClick={() => shipped(item)}>Confirm Box {item.box_number || 1} has shipped</button>}</div>

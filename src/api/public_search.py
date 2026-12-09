@@ -1,7 +1,7 @@
 """Discovery files for the public KPD website, independent of SPA rendering."""
 from xml.etree.ElementTree import Element, SubElement, tostring
 
-from flask import Response
+from flask import Response, redirect
 
 ORIGIN = "https://kpdlabs.com"
 PUBLIC_PATHS = (
@@ -12,6 +12,10 @@ PUBLIC_PATHS = (
 
 
 def register_public_search(app):
+    @app.get("/contact", strict_slashes=False)
+    def legacy_public_contact():
+        return redirect("/contactus", code=301)
+
     @app.get("/blogs/blog2", strict_slashes=False)
     def retired_zirconia_article():
         return Response(

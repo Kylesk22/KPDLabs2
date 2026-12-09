@@ -35,6 +35,13 @@ class PublicSearchTests(unittest.TestCase):
         for url in urls:
             self.assertRegex(routes, r'path\s*=\s*"' + re.escape(url.removeprefix("https://kpdlabs.com")) + '"')
 
+    def test_legacy_contact_redirects_to_canonical_page(self):
+        for path in ("/contact", "/contact/"):
+            response = self.client.get(path)
+            self.assertEqual(response.status_code, 301)
+            self.assertEqual(response.headers["Location"], "/contactus")
+        self.assertEqual(self.client.get("/contactus").status_code, 200)
+
     def test_retired_article_returns_gone(self):
         for path in ("/blogs/blog2", "/blogs/blog2/"):
             response = self.client.get(path)

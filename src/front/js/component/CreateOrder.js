@@ -454,14 +454,18 @@ AWS.config.update({
 
 
         saveInFlight.current = true;
-        setLoading(true);
+        setLoading("Checking your connection…");
         let requestStarted = false;
         let confirmed = false;
         try {
             if (logoutReason || !(await verifyForSave())) return;
+            if (stlFile.length) setLoading("Uploading case files…");
             await uploadObject();
+            if (photos.length) setLoading("Uploading photos…");
             await uploadPictures();
+            setLoading("Checking your connection…");
             if (!(await verifyForSave())) return;
+            setLoading("Saving your case…");
         const isBridge = Object.values(toothDesignations).some(d => d === 'abutment' || d === 'pontic')
 
             const updateCase = {
@@ -1035,9 +1039,8 @@ AWS.config.update({
                 <div className="row justify-content-center">
                     <div className="mx auto mt-4 text-center justify-content-center col-6 sm-col-4">
                         
-                        <h3>
-                            Please Wait While We Send Your Case
-                        </h3>
+                        <h3 role="status" aria-live="polite">{loading}</h3>
+                        <p>Keep this tab open. There’s no need to submit again.</p>
                         
                         <div className="spinner text-center mx-auto">
                             

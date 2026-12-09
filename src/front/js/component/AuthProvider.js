@@ -8,12 +8,12 @@ export function csrf() {
 }
 export function AuthProvider({ children, navigationHistory }) {
   const [user, setUser] = useState(null), [logoutReason, setLogoutReason] = useState(null), [warning, setWarning] = useState(false);
-  const state = useRef({deadline:0, identity:null, account:null, lastActivity:Date.now(), renewed:0, limit:1800000, locked:false, generation:0, controller:null});
+  const state = useRef({deadline:0, identity:null, account:null, lastActivity:Date.now(), renewed:0, limit:1800000, locked:false, generation:0, controller:null, backgroundFailures:0});
   const logout = useCallback((reason="expired") => {
     const s=state.current; s.generation++; if(s.controller) s.controller.abort(); s.controller=null;
-    s.locked=true; setLogoutReason(reason); setWarning(false);
+    s.locked=true; s.backgroundFailures=0; setLogoutReason(reason); setWarning(false);
   }, []);
-  const check = useCallback(async (renew=false, expectedIdentity=null) => {
+  const check = useCallback(async (renew=false, expectedIdentity=null, background=false) => {
     const s=state.current;
     if(s.controller) s.controller.abort();
     const controller=new AbortController(), generation=++s.generation;
@@ -44,8 +44,18 @@ export function AuthProvider({ children, navigationHistory }) {
       s.identity=data.identity; s.account=String(data.user_id); s.deadline=Date.now()+remaining;
       if(renew) s.renewed=activityAt;
       if(!storedId)sessionStorage.setItem('id',String(data.user_id));
-      s.locked=false;setUser(data.identity);setLogoutReason(null);setWarning(false);return true;
-    } catch(e) {if(generation===s.generation) logout('offline');return false;}
+      s.locked=false;s.backgroundFailures=0;setUser(data.identity);setLogoutReason(null);setWarning(false);return true;
+    } catch(e) {
+      if(generation===s.generation) {
+        const now=Date.now();
+        // One failed background check must not hide a verified client form or its save result.
+        // Saves still require an online check; an auth rejection or true deadline still locks.
+        const canRetryInBackground=background && /^\/account\/\d+/.test(window.location.pathname)
+          && !s.locked && s.account && now<s.deadline && now-s.lastActivity<s.limit;
+        if(!canRetryInBackground || s.backgroundFailures++>0) logout('offline');
+      }
+      return false;
+    }
     finally {clearTimeout(timeout);if(generation===s.generation)s.controller=null;}
   },[logout]);
   const verifyForSave=useCallback(()=>{
@@ -72,7 +82,7 @@ export function AuthProvider({ children, navigationHistory }) {
       if(s.deadline && (now>=s.deadline || now-s.lastActivity>=s.limit)){logout('expired');return;}
       s.lastActivity=now;
       // Report activity near expiry immediately instead of waiting for the heartbeat.
-      if(s.deadline && s.deadline-now<=60000 && !s.controller)check(true);
+      if(s.deadline && s.deadline-now<=60000 && !s.controller)check(true,null,true);
     };
     const tick=()=>{
       if(!sessionStorage.getItem('id') && !/^\/(account|admin)\/\d+/.test(window.location.pathname))return;
@@ -80,7 +90,7 @@ export function AuthProvider({ children, navigationHistory }) {
       if(s.locked)return;
       if((s.deadline && now>=s.deadline) || now-s.lastActivity>=s.limit){logout('expired');return;}
       setWarning(s.deadline>0 && Math.min(s.deadline,s.lastActivity+s.limit)-now<=Math.min(120000,s.limit/10));
-      if(!s.controller && document.visibilityState==='visible' && now-lastCheck>=30000){lastCheck=now;check(!!s.deadline && s.lastActivity>s.renewed);}
+      if(!s.controller && document.visibilityState==='visible' && now-lastCheck>=30000){lastCheck=now;check(!!s.deadline && s.lastActivity>s.renewed,null,true);}
     };
     const resume=()=>{
       if(document.visibilityState!=='visible'||!sessionStorage.getItem('id'))return;
@@ -91,7 +101,7 @@ export function AuthProvider({ children, navigationHistory }) {
       // Focus and visibility events can arrive together; reuse an in-flight check.
       if(s.controller)return;
       if(!s.account || !s.deadline)logout('checking');
-      check(false);
+      check(false,null,true);
     };
     const events=['pointerdown','keydown','scroll','touchstart'];
     events.forEach(n=>window.addEventListener(n,activity,true));

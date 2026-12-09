@@ -2,19 +2,21 @@ import React from "react";
 import { JournalArticle } from "../component/KpdJournal";
 
 export function Blog3() {
-    return <JournalArticle index={0}>
-        <p>In the evolving field of dental prosthetics, the precision and fit of dentures play a critical role in patient comfort and functionality. At KPD Labs, we focus on innovations that enhance the quality of dental care, and our milled PMMA dentures exemplify this commitment. Here, we explore how milled PMMA dentures surpass resin 3D printed and conventional processed acrylic dentures in terms of dimensional accuracy.</p>
-        <h2>Precision in Manufacturing</h2>
-        <p>Milled PMMA (Polymethyl Methacrylate) dentures are produced using advanced CAD/CAM technology, ensuring unparalleled precision. This method involves digitally designing the dentures and milling them from high-quality PMMA blocks. The result is a consistently accurate fit, reducing the need for adjustments and ensuring better retention and stability.</p>
-        <h2>Superior Fit and Comfort</h2>
-        <p>Dimensional accuracy directly impacts the fit of dentures. Milled PMMA dentures from KPD Labs offer a snug fit that conforms closely to the patient's oral anatomy. This precision enhances comfort and reduces pressure points, making the dentures more pleasant to wear for extended periods.</p>
-        <h2>Comparison with Resin 3D Printed Dentures</h2>
-        <p>While resin 3D printed dentures offer customization and ease of production, they often lack the same level of precision found in milled PMMA dentures. Layering during the printing process can lead to slight variations in dimensions, which may affect the overall fit and stability of the dentures.</p>
-        <h2>Advantages Over Conventional Acrylic Dentures</h2>
-        <p>Conventional processed acrylic dentures are made using manual techniques that can introduce variability and imperfections. Milled PMMA dentures eliminate these inconsistencies, providing a uniform product with better dimensional accuracy. This leads to fewer post-delivery adjustments and a more predictable outcome.</p>
-        <h2>Durability and Aesthetics</h2>
-        <p>In addition to their superior accuracy, milled PMMA dentures offer excellent durability and aesthetics. The material is resistant to wear and staining, maintaining its appearance and function over time. This makes them an attractive option for patients seeking long-lasting and visually appealing solutions.</p>
-        <h2>Conclusion</h2>
-        <p>At KPD Labs, we believe that the precision of milled PMMA dentures significantly enhances the patient experience. With improved dimensional accuracy over resin 3D printed and conventional acrylic dentures, our solutions offer a perfect blend of comfort, durability, and aesthetics. Trust KPD Labs to provide cutting-edge dental solutions that prioritize both form and function.</p>
+    return <JournalArticle index={0} caseGuide>
+        <p>A milled denture base is cut from a manufactured PMMA disc. A 3D-printed base is built layer by layer from a resin and then post-processed. Both are digital fabrication methods. The more useful question for a practice is what the lab actually makes, how the case is finished, and what records it needs before it can start.</p>
+        <h2>Compare the base, teeth, and finish separately</h2>
+        <p>Ask which base material the lab uses, how it makes or selects the teeth, and what characterization is included. “Digital denture” describes the workflow, but it doesn’t tell you how the final base and teeth were made or whether the lab can use tissue photos to guide the shade.</p>
+        <h2>What neither fabrication method can tell the lab</h2>
+        <p>The manufacturing method doesn’t tell us what the practice wants to keep from an existing denture or what needs to change. For a duplicate, send the existing denture and spell out what should carry over. For a new case, send the requested records, bite registration, and shade selection. If you’re unsure what the lab needs for a particular case, discuss the records before submitting.</p>
+        <h2>Where finish makes a visible difference</h2>
+        <p>For the KPD Premier Denture, we mill the PMMA base, use multi-layer PMMA teeth, and hand-characterize the gingiva. If a case calls for a custom tissue shade, optional photographs give our technicians a reference. Shade is easier to discuss when the practice and lab are looking at the same reference.</p>
+        <h2>Questions to ask before choosing a workflow</h2>
+        <ul>
+            <li>Which files, impressions, and bite records should my team send?</li>
+            <li>If I’m duplicating an existing denture, what reference does the lab need?</li>
+            <li>What tooth and tissue shade options can I specify?</li>
+            <li>Who should we talk to if we are unsure about the case or records?</li>
+        </ul>
+        <p>If you’re ready to collect records, use our <a href="/blogs/digital-denture-records">digital denture records guide</a>. For the materials and finish we use, see the <a href="/denture">KPD Premier Denture</a>.</p>
     </JournalArticle>;
 }

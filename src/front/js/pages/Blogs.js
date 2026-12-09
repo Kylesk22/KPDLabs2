@@ -3,17 +3,17 @@ import { PublicInfoPage, InfoCta } from "../component/PublicInfoPage";
 import { journal } from "../component/KpdJournal";
 
 export function Blogs() {
-    return <PublicInfoPage label="Blogs" title="From the KPD bench."
-        intro="Notes on materials, finishing, and how we make restorations. Written for the practices we work with.">
+    return <PublicInfoPage label="Blogs" title="From the KPD bench." canonical="https://kpdlabs.com/blogs"
+        intro="Case guides, material comparisons, and a look at how we finish restorations. Written for dental practices.">
         <section className="kpd-info-band">
             <div className="kpd-info-shell">
                 <p className="kpd-info-kicker">Lab journal</p>
-                <h2>Three things we look at in the lab.</h2>
+                <h2>Case guides and notes from the lab.</h2>
                 <div className="kpd-info-grid">
-                    {journal.map(post => <a key={post.href} className="kpd-info-card" href={post.href}>
+                    {[journal[3], ...journal.slice(0, 3)].map(post => <a key={post.href} className="kpd-info-card" href={post.href}>
                         <span className="kpd-info-tag">{post.category}</span>
                         <h3>{post.title}</h3><p>{post.summary}</p>
-                        <time dateTime={post.date}>{post.dateLabel}</time>
+                        {post.date && <time dateTime={post.date}>{post.dateLabel}</time>}
                         <span className="kpd-info-link">Read article →</span>
                     </a>)}
                 </div>

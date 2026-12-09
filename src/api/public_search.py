@@ -7,7 +7,7 @@ ORIGIN = "https://kpdlabs.com"
 PUBLIC_PATHS = (
     "/", "/aboutus", "/contactus", "/pricing", "/crownandbridge", "/veneer",
     "/partial", "/denture", "/removable-program", "/resources",
-    "/blogs", "/blogs/blog1", "/blogs/blog2", "/blogs/blog3",
+    "/blogs", "/blogs/blog1", "/blogs/blog2", "/blogs/blog3", "/blogs/digital-denture-records",
 )
 
 

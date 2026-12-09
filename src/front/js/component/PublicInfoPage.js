@@ -2,11 +2,12 @@ import React from "react";
 import { Helmet } from "react-helmet";
 import "../../styles/kpd-public-info.css";
 
-export function PublicInfoPage({ label, title, intro, section, children }) {
+export function PublicInfoPage({ label, title, intro, section, canonical, children }) {
     return <main className="kpd-info">
         <Helmet>
             <title>{label} | KPD Labs</title>
             {intro && <meta name="description" content={intro} />}
+            {canonical && <link rel="canonical" href={canonical} />}
         </Helmet>
         <header className="kpd-info-head">
             <div className="kpd-info-shell">

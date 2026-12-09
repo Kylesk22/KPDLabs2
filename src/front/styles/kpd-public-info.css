@@ -102,3 +102,8 @@
 .kpd-price-form [role="alert"] { color:#ffcfb5; }
 .kpd-price-form button:disabled { opacity:.62; cursor:wait; }
 .kpd-price-grid .kpd-info-card { min-height:155px; }
+
+.kpd-journal-image { margin: 2rem 0; }
+.kpd-journal-image img { width: 100%; display: block; border-radius: .75rem; background: #1c1d1f; }
+.kpd-journal-image figcaption { font-size: .92rem; margin-top: .75rem; }
+.kpd-journal-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin: 2rem 0; }

@@ -33,6 +33,7 @@ import {Blogs} from "./pages/Blogs";
 import {Blog1} from "./pages/Blog1";
 import {Blog2} from "./pages/Blog2";
 import {Blog3} from "./pages/Blog3";
+import { DigitalDentureRecords } from "./pages/DigitalDentureRecords";
 import {Terms} from "./pages/Terms";
 import {Resources} from "./component/Resources";
 import {Portfolio} from "./pages/Portfolio";
@@ -111,6 +112,7 @@ const Layout = () => {
                         <Route element={<Blog1 />  } path = "/blogs/blog1"/>
                         <Route element={<Blog2 />  } path = "/blogs/blog2"/>
                         <Route element={<Blog3 />  } path = "/blogs/blog3"/>
+                        <Route element={<DigitalDentureRecords />} path="/blogs/digital-denture-records"/>
                         <Route element={<Resources />  } path = "/resources"/>
                         <Route element={<Terms /> } path = "/terms"/>
                         <Route element={<Portfolio /> } path = "/portfolio"/>

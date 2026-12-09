@@ -7,11 +7,21 @@ ORIGIN = "https://kpdlabs.com"
 PUBLIC_PATHS = (
     "/", "/aboutus", "/contactus", "/pricing", "/crownandbridge", "/veneer",
     "/partial", "/denture", "/removable-program", "/resources",
-    "/blogs", "/blogs/blog1", "/blogs/blog2", "/blogs/blog3", "/blogs/digital-denture-records",
+    "/blogs", "/blogs/blog1", "/blogs/blog3", "/blogs/digital-denture-records",
 )
 
 
 def register_public_search(app):
+    @app.get("/blogs/blog2", strict_slashes=False)
+    def retired_zirconia_article():
+        return Response(
+            '<!doctype html><html lang="en"><meta charset="utf-8">'
+            '<title>Article retired | KPD Labs</title>'
+            '<h1>This article has been retired.</h1>'
+            '<p><a href="/blogs">Return to the KPD blog</a></p></html>',
+            status=410, mimetype="text/html",
+        )
+
     @app.get("/robots.txt")
     def public_robots():
         return Response(

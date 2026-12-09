@@ -26,6 +26,7 @@ class PublicSearchTests(unittest.TestCase):
         urls = [x.text for x in ElementTree.fromstring(response.data).findall("s:url/s:loc", ns)]
         self.assertIn("https://kpdlabs.com/denture", urls)
         self.assertIn("https://kpdlabs.com/blogs/blog3", urls)
+        self.assertNotIn("https://kpdlabs.com/blogs/blog2", urls)
         self.assertEqual(len(urls), len(set(urls)))
         self.assertTrue(all(u.startswith("https://kpdlabs.com/") for u in urls))
         self.assertFalse(any(p in u for u in urls for p in ("/admin", "/account", "/api", "/login", "/signup")))
@@ -33,6 +34,12 @@ class PublicSearchTests(unittest.TestCase):
         import re
         for url in urls:
             self.assertRegex(routes, r'path\s*=\s*"' + re.escape(url.removeprefix("https://kpdlabs.com")) + '"')
+
+    def test_retired_article_returns_gone(self):
+        for path in ("/blogs/blog2", "/blogs/blog2/"):
+            response = self.client.get(path)
+            self.assertEqual(response.status_code, 410)
+            self.assertIn('href="/blogs"', response.get_data(as_text=True))
 
     def test_robots_points_to_public_sitemap(self):
         response = self.client.get("/robots.txt")

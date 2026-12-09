@@ -11,7 +11,7 @@ import "../../styles/adminSingle.css";
 
 import "../../styles/kpd-home-story.css";
 
-const publicPages = new Set(["/", "/aboutus", "/crownandbridge", "/veneer", "/partial", "/denture", "/resources", "/pricing", "/contactus", "/login", "/signup", "/removable-program", "/terms", "/blogs", "/blogs/blog1", "/blogs/blog2", "/blogs/blog3", "/forgot"]);
+const publicPages = new Set(["/", "/aboutus", "/crownandbridge", "/veneer", "/partial", "/denture", "/resources", "/pricing", "/contactus", "/login", "/signup", "/removable-program", "/terms", "/blogs", "/blogs/blog1", "/blogs/blog3", "/forgot"]);
 
 export const Footer = () => {
     const { pathname } = useLocation();

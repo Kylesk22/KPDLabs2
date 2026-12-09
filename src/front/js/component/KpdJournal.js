@@ -4,7 +4,6 @@ import { PublicInfoPage } from "./PublicInfoPage";
 export const journal = [
     { href: "/blogs/blog3", category: "Removables", title: "Milled vs. 3D-Printed Dentures: What Dentists Should Consider", date: "2024-06-05", dateLabel: "June 5, 2024", summary: "Compare how milled and printed bases are made, what to ask a dental lab, and what records to send." },
     { href: "/blogs/blog1", category: "Crown & bridge", title: "Finishing high-translucency zirconia with MiYO", date: "2024-06-28", dateLabel: "June 28, 2024", summary: "How surface characterization fits into the design of anterior and posterior zirconia restorations." },
-    { href: "/blogs/blog2", category: "Materials & finish", title: "A closer look at polished zirconia crowns", date: "2024-06-20", dateLabel: "June 20, 2024", summary: "What the lab considers when finishing zirconia for posterior cases." },
     { href: "/blogs/digital-denture-records", category: "Case guides", title: "Digital Denture Records: What to Send Your Lab", summary: "A checklist for full denture cases: scans or impressions, bite registration, shade, reference dentures, and optional tissue photos." },
 ];
 

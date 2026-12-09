@@ -94,6 +94,8 @@ setup_commands(app)
 
 # Add all endpoints form the API with a "api" prefix
 app.register_blueprint(api, url_prefix='/api')
+from api.public_search import register_public_search
+register_public_search(app)
 from api.recovery import register_recovery
 register_recovery(app, db, User)
 
@@ -157,9 +159,3 @@ def drop_database():
 if __name__ == '__main__':
     PORT = int(os.environ.get('PORT', 3001))
     app.run(host='0.0.0.0', port=PORT, debug=True)
-
-
-
-
-
-   

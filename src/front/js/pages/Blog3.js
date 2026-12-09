@@ -2,7 +2,7 @@ import React from "react";
 import { JournalArticle } from "../component/KpdJournal";
 
 export function Blog3() {
-    return <JournalArticle index={0} caseGuide>
+    return <JournalArticle href="/blogs/blog3" caseGuide>
         <p>A milled denture base is cut from a manufactured PMMA disc. A 3D-printed base is built layer by layer from a resin and then post-processed. Both are digital fabrication methods. The more useful question for a practice is what the lab actually makes, how the case is finished, and what records it needs before it can start.</p>
         <h2>Compare the base, teeth, and finish separately</h2>
         <p>Ask which base material the lab uses, how it makes or selects the teeth, and what characterization is included. “Digital denture” describes the workflow, but it doesn’t tell you how the final base and teeth were made or whether the lab can use tissue photos to guide the shade.</p>

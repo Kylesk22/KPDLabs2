@@ -10,7 +10,7 @@ export function Blogs() {
                 <p className="kpd-info-kicker">Lab journal</p>
                 <h2>Case guides and notes from the lab.</h2>
                 <div className="kpd-info-grid">
-                    {[journal[3], ...journal.slice(0, 3)].map(post => <a key={post.href} className="kpd-info-card" href={post.href}>
+                    {journal.map(post => <a key={post.href} className="kpd-info-card" href={post.href}>
                         <span className="kpd-info-tag">{post.category}</span>
                         <h3>{post.title}</h3><p>{post.summary}</p>
                         <span className="kpd-info-link">Read article →</span>

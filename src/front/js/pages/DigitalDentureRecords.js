@@ -3,7 +3,7 @@ import { JournalArticle } from "../component/KpdJournal";
 import DenturePhoto from "!!file-loader?name=[name].[ext]!../../img/kpd-premier-denture-hero-owned.svg";
 
 export function DigitalDentureRecords() {
-    return <JournalArticle index={3} caseGuide>
+    return <JournalArticle href="/blogs/digital-denture-records" caseGuide>
         <p>For a KPD Premier Denture, send full-arch digital scans (preferred) or physical impressions, a bite registration, and your tooth shade. Include your tooth mold preference if you have one. For a duplicate, include the existing denture.</p>
         <h2>What KPD needs</h2>
         <ul>

@@ -2,7 +2,7 @@ import React from "react";
 import { JournalArticle } from "../component/KpdJournal";
 
 export function Blog1() {
-    return <JournalArticle index={1}>
+    return <JournalArticle href="/blogs/blog1">
         <p>At KPD Labs, we are committed to advancing dental restoration technology with materials that excel in both aesthetics and functionality. Our Super High Translucent Zirconia finished with MiYO Liquid Ceramics offers unparalleled benefits for anterior and posterior restorations, setting a new standard in dental care.</p>
         <h2>Enhanced Aesthetics</h2>
         <p>Super High Translucent Zirconia from KPD Labs mimics the natural translucency of teeth, providing a lifelike appearance that is essential for anterior restorations. When finished with MiYO Liquid Ceramics, these crowns achieve an even higher level of aesthetic appeal. MiYO Liquid Ceramics enhance the color depth and surface texture, resulting in restorations that blend seamlessly with natural dentition.</p>

@@ -18,7 +18,7 @@ export const UserCases = ({ handleGetPage, setSingleCaseID }) => {
         if (!account) return;
         const request = new AbortController();
         setPending(true); setError(false); setCases([]);
-        fetch(`${process.env.BACKEND_URL}/${account}/cases`, { credentials:"include", signal:request.signal })
+        fetch(`${process.env.BACKEND_URL}/${account}/cases?view=summary`, { credentials:"include", signal:request.signal })
             .then(async response => {
                 if (response.status === 401 || response.status === 422) { logout("expired"); return; }
                 if (!response.ok) throw new Error("Cases unavailable");

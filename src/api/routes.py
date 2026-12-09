@@ -870,101 +870,22 @@ def new_case(id):
             return jsonify({"msg": "Case Number Already in Use, Please refresh and Resubmit"}), 500  
     
     if request.method == 'POST':
-        
-        user = User.query.filter_by(id=id).first()
-        print(user.case_number)
-        # if user.case_number != []:
-        #     user_case = user.case_number[-1]
-        
-            # if user_case.name == None:
-            #     return (user_case.serialize()), 200
-        
-        print(user)
-        if user is not None:
-            cases = user.case_number
-            sorted_cases = sorted(cases, key=lambda case: case.id)
-           
-            if user.case_number:  # Check if case_number is not empty or None
-                
-                
-                # user_case = user.case_number[-1]
+        # Serialize draft allocation across tabs for the same practice.
+        user = User.query.filter_by(id=id).with_for_update().first()
+        if user is None:
+            return "user not found", 404
 
-                user_case = sorted_cases[-1]
-                if user_case.name is None:
-                    
-                    return user_case.serialize(), 200
-                else:
-                    
-                    user_id = id
+        newest = (Case.query.filter_by(user_id=id)
+                  .order_by(Case.id.desc()).first())
+        if newest is not None and newest.name is None:
+            return newest.serialize(), 200
 
-                    dt_string = now_eastern.strftime("%m/%d/%Y %H:%M:%S")
-                
-                    new_case = Case(
-                        user_id = user_id,
-                        creation_date = dt_string,
-                        status= "Created"
-                    
-                    )
+        draft = Case(user_id=id, creation_date=now_eastern.strftime("%m/%d/%Y %H:%M:%S"),
+                     status="Created")
+        db.session.add(draft)
+        db.session.commit()
+        return draft.serialize(), 200
 
-                    db.session.add(new_case)
-                    db.session.commit()
-
-                    res = make_response(new_case.serialize())
-                    res.headers['Content-Type'] = 'application/json'
-                    
-
-                    return res, 200
-                
-            else:
-                
-                user_id = id
-
-                dt_string = now_eastern.strftime("%m/%d/%Y %H:%M:%S")
-            
-                new_case = Case(
-                    user_id = user_id,
-                    creation_date = dt_string,
-                    status= "Created"
-                )
-
-                db.session.add(new_case)
-                db.session.commit()
-
-                res = make_response(new_case.serialize())
-                res.headers['Content-Type'] = 'application/json'
-                
-
-                return res, 200
-                
-        return "user not found", 404
-            
-                
-        # else:
-
-            # user_id = id
-            
-            # new_case = Case(
-            #     user_id = user_id,
-            
-            # )
-
-            # db.session.add(new_case)
-            # db.session.commit()
-
-            # res = make_response(new_case.serialize())
-            # res.headers['Content-Type'] = 'application/json'
-            # print(f"response:{res}")
-
-            # return res, 200
-  
-    # filename = secure_filename(scans.filename)
-    # mimetype = scans.mimetype
-    # img = Scans(scan = scans.read(), mimetype = mimetype, name=filename )
-    # db.session.add(new_case)
-    # db.session.commit()
-
-    #return 'Img has been uploaded!', 200
-    # return print("Hello")
 
 @api.route('/admin/clone_case', methods=['PUT'])
 @jwt_required()
@@ -1127,6 +1048,17 @@ def bulk_status():
 @api.route('/<int:id>/cases', methods=['GET'])
 @jwt_required()
 def cases(id):
+    if request.args.get("view") == "summary":
+        # The client's list never needs prescriptions, logs or attachments.
+        if not User.query.filter_by(id=id, email=get_jwt_identity()).first():
+            return jsonify({"message": "Practice unavailable."}), 403
+        rows = (db.session.query(Case.id, Case.name, Case.doctor_name, Case.product,
+                                 Case.status, Case.update_date)
+                .filter(Case.user_id == id, Case.name.isnot(None), Case.name != "").all())
+        return jsonify([{"id": row.id, "name": row.name, "doctor_name": row.doctor_name,
+                         "product": row.product, "status": row.status,
+                         "update date": row.update_date} for row in rows]), 200
+
     user_cases = User.query.filter_by(id=id).first()
     case_list = user_cases.case_number
     serialized_cases=[]

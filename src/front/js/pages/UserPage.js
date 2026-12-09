@@ -38,6 +38,7 @@ export const UserPage = props => {
 
     const { logout, account, signOut } = useContext(AuthContext);
     const [loadError, setLoadError] = useState("");
+    const [draftError, setDraftError] = useState("");
     const [accountLoaded, setAccountLoaded] = useState(false);
     const preparing = useRef(false);
 
@@ -71,8 +72,7 @@ export const UserPage = props => {
     async function generateCase() {
         if (preparing.current) return;
         preparing.current = true;
-        setLoadError("");
-        setCaseId("");
+        setDraftError("");
         try {
             const data = await readResponse(await fetch(`${url}/${account}/new_case`, {
                 method:"POST", credentials:"include", signal:AbortSignal.timeout(15000),
@@ -80,7 +80,7 @@ export const UserPage = props => {
             }));
             if (!data.id) throw new Error("No case number received. Please retry.");
             setCaseId(data.id);
-        } catch (error) { setLoadError(error.message || "Unable to prepare case. Please retry."); }
+        } catch (error) { setDraftError(error.message || "Unable to prepare case. Please retry."); }
         finally { preparing.current = false; }
     }
     async function loadAccount() {
@@ -94,7 +94,6 @@ export const UserPage = props => {
             setEmail(data.email); setFirstName(data.fname.toUpperCase()); setFirstNameLower(data.fname);
             setLastName(data.lname); setLoggedIn(true); setAddress(data.address);
             setLicense(data.license); setPractice(data.practice); setAccountLoaded(true);
-            if (!caseId) await generateCase();
         } catch (error) { setLoadError(error.message || "Unable to load account. Please retry."); }
     }
     useEffect(()=>{ loadAccount(); }, []);
@@ -109,8 +108,8 @@ export const UserPage = props => {
         if (selected !== page) formLeave.leave(() => setPage(selected))
     }
     
-    function getCase(a){
-        setCaseId(a)
+    function clearDraft(){
+        setCaseId("");
     }
 
     function setSingleCaseID(id){
@@ -123,6 +122,9 @@ export const UserPage = props => {
     
     const nav = [["home","Cases"],["create","Create a case"],["updateAccountInfo","Practice account"],["contactUs","Contact"]];
     const selectDoctor = doctors.length > 1 && !selectedDoctor;
+    useEffect(() => {
+        if (page === "create" && accountLoaded && !selectDoctor && !caseId) generateCase();
+    }, [page, accountLoaded, selectDoctor]);
     const titles = { home: "Your cases", create: "Create a case", singleCase: "Case details", updateAccountInfo: "Account settings", contactUs: "Contact the lab" };
     const summaries = { home: "Find a case, check its status, or send new work to the lab.", singleCase: "Review the prescription and case notes.", updateAccountInfo: "Manage the practice address and submitting doctors.", contactUs: "Get help from the lab." };
     const doctor = selectedDoctor ? `Dr. ${selectedDoctor.fname} ${selectedDoctor.lname}` : firstNameLower ? `Dr. ${firstNameLower} ${lastName}` : "";
@@ -150,10 +152,10 @@ export const UserPage = props => {
                 </div>
             </section>
             <div className={`kpd-portal-width kpd-portal-body kpd-portal-view-${page}`}>
-                {loadError && <div role="alert" className="kpd-portal-sheet">{loadError} <button onClick={() => accountLoaded ? generateCase() : loadAccount()}>Retry</button></div>}
+                {loadError && <div role="alert" className="kpd-portal-sheet">{loadError} <button onClick={loadAccount}>Retry</button></div>}
                 {selectDoctor ? <section className="kpd-portal-sheet"><h2>Practice doctors</h2><div className="kpd-portal-actions">{doctors.map((d, index) => <button type="button" key={index} className="kpd-portal-primary" onClick={() => setSelectedDoctor(d)}>Dr. {d.fname} {d.lname}</button>)}</div></section>
                 : page === "home" ? <UserCases handleGetPage={getPage} setSingleCaseID={setSingleCaseID}/>
-                : page === "create" ? (caseId && accountLoaded ? <CreateOrder handleGetPage={getPage} practice={practice} getCase={generateCase} caseId={caseId} selectedDoctor={selectedDoctor} fname={firstNameLower} lname={lastName}/> : <p role="status">Preparing your case…</p>)
+                : page === "create" ? (caseId && accountLoaded ? <CreateOrder handleGetPage={getPage} practice={practice} getCase={clearDraft} caseId={caseId} selectedDoctor={selectedDoctor} fname={firstNameLower} lname={lastName}/> : draftError ? <div role="alert" className="kpd-portal-sheet">{draftError} <button type="button" onClick={generateCase}>Retry</button></div> : !loadError && <p role="status">Preparing your case…</p>)
                 : page === "singleCase" ? <SingleOrder firstName={firstNameLower} lastName={lastName} license={license} address={address} singleCaseId={singleCaseId} handleGetPage={getPage} page={page}/>
                 : page === "updateAccountInfo" && accountLoaded ? <UpdateAccountInfo firstName={firstNameLower} lastName={lastName} address={address} email={email} doctors={doctors} onAddressSaved={setAddress}/>
                 : page === "contactUs" ? <ContactUs/>
